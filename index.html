@@ -11,7 +11,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 header{background:var(--piste);color:#fff;padding:12px 20px}
 .tete{display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap}
 h1{font-size:1.35rem;margin:0;letter-spacing:-.01em}h2{font-size:1.2rem;margin:0}h3{font-size:1rem;margin:0}
-.logo{display:block;height:17px;flex:none;fill:currentColor}.marque{margin:14px 0 30px;color:var(--piste)}.marque .logo{height:64px;max-width:100%}
+.logo{display:block;height:17px;flex:none;fill:currentColor}
 .sync{margin-left:auto;font-size:.85rem;background:#0000002e;border:0;color:#fff;border-radius:20px;padding:4px 12px}
 .corps{display:flex;align-items:stretch;min-height:calc(100vh - 58px)}
 nav{flex:0 0 158px;display:flex;flex-direction:column;background:var(--piste);padding:8px 0 20px 8px}
@@ -333,7 +333,7 @@ function rendre(){
     :{saisie:vSaisie,ensemble:vEnsemble,classements:vResultats,feuilles:vFeuilles}[V.onglet]()+(admin()?'':pied()));
   if(!$('#projection').hidden)projeter();
 }
-const accueil=()=>`<div class="marque">${LOGO}</div><h2 class="titre">Quel événement ?</h2><div class="choix">
+const accueil=()=>`<h2 class="titre">Quel événement ?</h2><div class="choix">
 <section class="carte"><h3>Nouvel événement</h3><p>Vous choisissez le fichier, les disciplines, les participants, puis le partage avec vos collègues.</p><button class="b ${V.reprise?'':'p'}" data-a="creer">Créer un événement</button></section>
 <section class="carte"><h3>Événement existant</h3><p>${V.reprise?`Dernier fichier utilisé : <b>${esc(V.reprise)}</b>`:'Ouvrez le fichier .json de l’événement, ou celui que vous avez reçu pour la saisie.'}</p><div class="ligne">${V.reprise?'<button class="b p" data-a="reprendre">Reprendre</button>':''}<button class="b" data-a="ouvrir">Ouvrir un${V.reprise?' autre':''} fichier</button></div></section></div>
 <p class="petit">Les données restent dans votre fichier. Rien n’est envoyé sur Internet.${PEUT?'':' Avec ce navigateur, il faudra télécharger le fichier à la fin ; Chrome et Edge y enregistrent directement.'}</p>
