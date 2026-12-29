@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; manifest-src 'self'; worker-src 'self'"><title>Joutes</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-plein.png"><meta name="theme-color" content="#b4432b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='95 94 835 835'><path fill='%23b4432b' d='M252 406H930L886 464.5H208ZM195 483H873L829 541.5H151ZM138 559.500H816L773 617.500H95Z'/></svg>">
+<style>
+:root{--piste:#b4432b;--piste-f:#8f3220;--encre:#1d2b30;--gris:#5b6a70;--trait:#d9e0df;--fond:#f2f5f4;--carte:#fff;--vert:#2c7a54;--vert-p:#dcefe5;--ambre:#8a5a00;--ambre-p:#fdf0d2;--piste-p:#f8e6e1;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #2f7fb5;outline-offset:1px}
+header{background:var(--piste);color:#fff;padding:12px 20px}
+.tete{display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap}
+h1{font-size:1.35rem;margin:0;letter-spacing:-.01em}h2{font-size:1.2rem;margin:0}h3{font-size:1rem;margin:0}
+.logo{display:block;height:17px;flex:none;fill:currentColor}.marque{margin:14px 0 30px;color:var(--piste)}.marque .logo{height:64px;max-width:100%}
+.sync{margin-left:auto;font-size:.85rem;background:#0000002e;border:0;color:#fff;border-radius:20px;padding:4px 12px}
+.corps{display:flex;align-items:stretch;min-height:calc(100vh - 58px)}
+nav{flex:0 0 158px;display:flex;flex-direction:column;background:var(--piste);padding:8px 0 20px 8px}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;color:#fff;padding:12px 8px 12px 12px;border-radius:8px 0 0 8px;font-weight:600;margin-bottom:4px}
+nav button:hover{background:#0000002e}nav button[aria-current=page]{background:var(--fond);color:var(--encre)}
+nav .bas{margin-top:28px;padding-top:12px;border-top:1px solid #ffffff4d}nav .bas button{font-weight:400;font-size:.9rem;padding-top:8px;padding-bottom:8px}
+nav ol{list-style:none;margin:0;padding:0}.etapes button{display:flex;gap:8px;align-items:center;padding-left:8px}.etapes button:disabled{cursor:default;opacity:.75}.etapes button:disabled:hover{background:none}.etapes button[aria-current]:disabled{opacity:1}.etapes button[aria-current],.etapes button[aria-current]:hover{background:var(--fond);color:var(--encre)}
+.no{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:.82rem}[aria-current] .no{background:var(--piste);border-color:var(--piste);color:#fff}
+.titre{font-size:1.45rem;margin:0 0 14px}.intro{margin:-6px 0 14px}.choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}.choix .carte{display:flex;flex-direction:column;align-items:flex-start}.choix .carte>:last-child{margin-top:auto}
+.suite{display:flex;justify-content:space-between;gap:10px;margin-top:22px}.suite>:only-child{margin-left:auto}.large{flex:1 1 280px}.large .champ,.envoi .bloc .champ,.bloc .champ[type=url]{width:100%}
+.nu{border:0;padding:0;margin:0}.discs{list-style:none;margin:0;padding:0}.discs li{padding:10px 0;border-bottom:1px solid var(--trait)}.discs li:first-child{padding-top:0}.regl{background:var(--fond);border-radius:8px;padding:12px;margin-top:10px}.regl p{margin:10px 0 0}.ajout{margin-top:14px}
+.lienb{border:0;background:none;padding:0;color:var(--piste-f);text-decoration:underline}.envoi>*{margin-bottom:12px}.envoi>:last-child{margin-bottom:0}a.b{text-decoration:none;display:inline-block}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.9rem;background:var(--fond);border-radius:8px;padding:12px;margin:8px 0 0}summary{cursor:pointer}
+.ens h3{margin-bottom:6px}.ens td{padding:2px 10px}.ens td button{border:1px solid transparent;background:none;border-radius:6px;padding:4px 6px;margin-right:-6px;min-width:52px;text-align:right}.ens td button:hover{border-color:var(--encre)}.ens .manque{color:var(--gris)}.ens .douteux{background:var(--ambre-p)}
+.nom{border:0;background:none;padding:0;text-align:left;font-weight:600}.nom:hover{text-decoration:underline}.ens td .nom{text-align:left;margin:0 0 0 -7px}.ens td .nom:hover{border-color:transparent}
+.podium{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:6px;max-width:640px;margin:4px auto 22px;padding:0}.podium .gens{display:grid;gap:8px;text-align:center;padding:0 4px 8px}.podium .nom{text-align:center}.nomc{font-size:1.15rem}.podium .p1 .nomc{font-size:1.4rem}.podium .p1 .nom{font-size:1.12rem}
+.marche{border-radius:10px 10px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600}.marche b{font-size:1.9rem;line-height:1.1}.p1 .marche{height:124px}.p2 .marche{height:92px}.p3 .marche{height:68px}.p3 .marche b{font-size:1.5rem}.ens .top{color:#17693f;background:var(--vert-p);font-weight:700}
+.rang{display:inline-block;font-weight:700;border-radius:6px;padding:3px 8px}.ens .rang{min-width:40px;text-align:center;margin-right:-8px}.med1{background:#f0c33c}.med2{background:#cbd3d8}.med3{background:#dc9f73}
+#tuile{border:0;border-radius:14px;padding:18px 22px;width:min(600px,94vw);max-height:92vh;color:var(--encre);box-shadow:0 12px 50px #0006}#tuile::backdrop{background:#1d2b3099}
+.tt{display:flex;gap:14px;align-items:flex-start}.tt>:first-child{flex:1}.tot{text-align:right}#tuile ul{list-style:none;margin:12px 0 8px;padding:0}#tuile li{border-top:1px solid var(--trait);padding:7px 0}#tuile p{margin:0}
+.res{display:flex;gap:10px;align-items:center}.res b{flex:1}.val{font-size:1.2rem;font-weight:700}.val small{font-size:.8rem;font-weight:400;color:var(--gris)}.res .rang{min-width:96px;text-align:center;background:var(--fond)}.res .med1{background:#f0c33c}.res .med2{background:#cbd3d8}.res .med3{background:#dc9f73}
+.ic{width:30px;height:30px;flex:none;fill:none;stroke:var(--piste);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nuage{display:block;width:100%;margin-top:2px;fill:#a9b6b8}.nuage .axe{stroke:#a9b6b8;fill:none}.nuage path.moi{stroke:var(--piste);stroke-width:1.5}.nuage circle.moi{fill:var(--piste);stroke:#fff;stroke-width:1.5}.bornes{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;color:var(--gris)}.pt{display:inline-block;width:8px;height:8px;border-radius:50%;background:#a9b6b8}
+main{flex:1;min-width:0;max-width:1080px;margin:0 auto;padding:22px 20px 60px}
+.carte{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:18px;margin-bottom:18px}
+.carte p{max-width:68ch}.ligne{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.entre{justify-content:space-between}.haut{margin-bottom:14px}
+.b{background:#fff;border:1px solid #b9c5c4;border-radius:8px;padding:8px 14px;font-weight:600}.b:hover{border-color:var(--encre)}
+.b.p{background:var(--piste);border-color:var(--piste);color:#fff}.b.p:hover{background:var(--piste-f)}.b.danger{color:#a11f1f}.b:disabled{opacity:.45;cursor:default}
+.petit{font-size:.87rem;color:var(--gris)}
+.seg{display:inline-flex;background:#e3e9e8;border-radius:9px;padding:3px;gap:2px;flex-wrap:wrap}.seg button{border:0;background:none;padding:6px 13px;border-radius:7px;font-weight:600}.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 2px #0003}
+.defile{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--trait)}th{font-size:.84rem;color:var(--gris);font-weight:600}.n{text-align:right}.c{text-align:center}
+tbody tr:last-child>*{border-bottom:0}
+.matrice td{padding:4px}.matrice th:first-child{white-space:nowrap;color:var(--encre);font-size:1rem}
+.couloir{width:100%;min-width:92px;border:1px solid var(--trait);border-radius:7px;padding:8px 6px;font-weight:600;background:linear-gradient(90deg,var(--ambre-p) var(--p),#fff var(--p))}
+.couloir.fini{background:var(--vert-p);border-color:#a9d3bd;color:#1c5a3c}.couloir.rien{color:var(--gris);font-weight:400}.couloir:hover{border-color:var(--encre)}
+.saisie{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px;align-items:start}.saisie .carte{margin:0}
+.el{display:grid;grid-template-columns:1fr 104px 50px;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--trait)}.el:last-child{border:0}
+.el input{width:100%;padding:9px;border:1px solid #b9c5c4;border-radius:7px;text-align:right;font-weight:600}.el input.douteux{background:var(--ambre-p);border-color:#d9a63b}.el input.faux{background:#fde3e3;border-color:#a11f1f}
+.el .abs{padding:8px 4px;font-size:.84rem;border:1px solid var(--trait);background:#fff;border-radius:7px;color:var(--gris)}.el .abs[aria-pressed=true]{background:var(--encre);color:#fff}
+.msg{grid-column:1/-1;font-size:.85rem;color:var(--ambre)}.msg:empty{display:none}
+.avis{background:var(--ambre-p);border-radius:8px;padding:10px 14px;margin-bottom:14px}.avis.bon{background:var(--vert-p)}
+.r1 td{background:#fbefc6}.r2 td{background:#eceff0}.r3 td{background:#f7e4d6}.rg{font-weight:700;width:52px}
+.champ{padding:8px 10px;border:1px solid #b9c5c4;border-radius:7px;background:#fff;max-width:100%}textarea.champ{width:100%;min-height:150px;font-family:ui-monospace,monospace;font-size:.87rem}
+fieldset{border:1px solid var(--trait);border-radius:9px;margin:0 0 12px;padding:12px 14px}legend{font-weight:700;padding:0 6px}.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px;align-items:end}.grille .champ{width:100%}
+label.bloc{display:grid;gap:4px;font-size:.87rem;color:var(--gris)}
+.cases{display:flex;flex-wrap:wrap;gap:6px 16px}.lien{font-size:.82rem;word-break:break-all;background:var(--fond);padding:8px 10px;border-radius:7px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,90px);background:var(--encre);color:#fff;padding:10px 18px;border-radius:8px;transition:transform .2s;max-width:90vw;z-index:9}#toast.on{transform:translate(-50%,0)}
+#projection{position:fixed;inset:0;background:var(--encre);color:#fff;z-index:8;padding:4vh 6vw;display:flex;flex-direction:column;overflow:auto}
+#projection h2{font-size:clamp(1.6rem,5vh,3.4rem)}#projection .sous{color:#c3cfd1;font-size:clamp(1rem,2.4vh,1.5rem)}
+#projection ol{list-style:none;margin:3vh 0;padding:0;flex:1;display:flex;flex-direction:column;gap:1.2vh}
+#projection li{display:grid;grid-template-columns:2.2em 1fr auto auto;gap:.8em;align-items:baseline;font-size:clamp(1.1rem,4.2vh,2.7rem);padding:.35em .6em;border-radius:10px;background:#ffffff12}
+#projection li b:first-child{color:#f4b49f}#projection li.un{background:var(--piste)}#projection li.un b:first-child{color:#fff}#projection li span{color:#d5dedf}
+#projection .b{background:transparent;color:#fff;border-color:#ffffff80}
+#papier{display:none}
+@media(max-width:600px){main{padding:14px 12px 50px}header{padding:10px 12px}nav{flex-basis:98px;padding-left:4px}.no{display:none}nav button{font-size:.84rem;padding:12px 4px 12px 8px}.carte{padding:13px}.sync{margin-left:0}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+@media print{body{background:#fff;font-size:11pt}#app,#projection,#toast,#tuile{display:none!important}#papier{display:block}
+.page{break-after:page}.page:last-child{break-after:auto}.page h2{font-size:17pt}.page h3{font-size:12pt;margin:10px 0 4px}.page .petit{color:#333}
+.a4{width:297mm;height:209.5mm;display:flex;overflow:hidden;break-after:page;color:#000}.a4:last-child{break-after:auto}
+.fiche{width:148.5mm;padding:8mm 8mm 0}.fiche+.fiche{border-left:1px dashed #888}
+.fiche h2{font:20pt/1 "Arial Rounded MT Bold","Arial Rounded MT",Arial,sans-serif;text-align:center;border:.25mm solid #8a8a8a;border-radius:3mm;padding:2.4mm 0;height:12mm}.fiche h3{font-size:15pt;line-height:1;font-weight:500;text-align:center;margin:2.5mm 0 1mm}
+.fiche table{table-layout:fixed;border-collapse:collapse}.fiche .cn{width:46mm}.fiche.simple .cn{width:72mm}
+.fiche th{border:0;padding:0 0 1mm;text-align:center;font-size:9pt;line-height:1;color:#000}
+.fiche tbody tr td{border:0;padding:0 0 0 4mm;line-height:1.08}.fiche tbody tr td:first-child{padding:0}.fiche th+th{padding-left:4mm}
+/* Trait à mi-hauteur : du nom à la première case, puis d'une case à l'autre */
+.nm{display:flex;align-items:center;margin-right:-4mm}.fiche td:nth-child(2) i::before{display:none}.nm u{flex:1;min-width:2mm;margin-left:2mm;border-top:.25mm solid #8a8a8a}.fiche i::before{content:'';position:absolute;top:50%;left:-4.25mm;width:4mm;border-top:.25mm solid #8a8a8a;transform:translateY(-50%)}
+.fiche i{display:block;position:relative;border:.25mm solid #8a8a8a;border-radius:3mm}
+.fiche td b,.fiche td span{display:block;white-space:nowrap}.fiche td b{font-size:13pt}.fiche td span{font-size:11.5pt}
+.fiche.serre td b{font-size:11pt}.fiche.serre td span{font-size:10pt}
+.cr{print-color-adjust:exact;-webkit-print-color-adjust:exact}.crt{display:flex;justify-content:space-between;gap:8mm;font-size:9pt;color:#444;border-bottom:.25mm solid #8a8a8a;padding-bottom:1.5mm;margin-bottom:4mm}.cr h3{margin-top:5mm}.cr h3,.cr h2{break-after:avoid}
+.cr td.n,.cr th.n,.cr .med{white-space:nowrap}.cr small{display:inline-block;width:7.5mm;color:#555;font-size:7.5pt}.cr sup{font-size:.75em;line-height:0}.cr .rang{padding:0 6px;min-width:9mm;text-align:center}.cr .liste td,.cr .liste th{vertical-align:top}.trois td:first-child{white-space:nowrap}.cr .liste:not(.trois) td,.cr .liste:not(.trois) th{padding-left:4px;padding-right:4px}
+.liste td,.liste th{padding:3px 6px;font-size:10pt;color:#000}tr{break-inside:avoid}thead{display:table-header-group}}
+</style></head><body>
+<div id="app"></div><div id="projection" hidden></div><dialog id="tuile" aria-labelledby="tuilenom"></dialog><div id="papier"></div><div id="toast" role="status"></div>
+<script>
+// Disciplines, lecture des saisies et classements (mêmes règles que le fichier Excel).
+// type : m (mètres), s (secondes), min (minutes:secondes), pts (points) ; haut : le plus grand gagne
+const MODELE=[
+ {id:'haut',nom:'Saut en hauteur',court:'Hauteur',type:'m',haut:true,cm:true,essais:0,min:.6,max:2},
+ {id:'long',nom:'Saut en longueur',court:'Longueur',type:'m',haut:true,cm:true,essais:3,min:1,max:7},
+ {id:'m1000',nom:'1000 mètres',court:'1000 m',type:'min',haut:false,essais:0,min:150,max:720},
+ {id:'balle',nom:'Balle 80 g',court:'Balle',type:'m',haut:true,cm:false,essais:3,min:3,max:90},
+ {id:'sprint',nom:'Sprint 60 m',court:'Sprint',type:'s',haut:false,essais:0,min:7,max:20}];
+const TYPE={m:{nom:'Mètres',unite:'m'},s:{nom:'Secondes',unite:'s'},min:{nom:'Minutes et secondes',unite:'min'},pts:{nom:'Points ou nombre',unite:'pts'}};
+Object.defineProperty(window,'DISC',{get:()=>S?.disc||MODELE});
+const unite=d=>TYPE[d.type].unite;
+const exemple=d=>d.type==='min'?'4:05 ou 405':d.type==='s'?'9.85 ou 985':d.type==='pts'?'12':d.cm?'3.45 ou 345':'32.5';
+const D=id=>DISC.find(d=>d.id===id);
+const arr=x=>Math.round(x*1000)/1000;
+// Renvoie un nombre, 'abs', null (vide) ou undefined (illisible).
+function lire(id,txt){
+  let t=String(txt??'').trim().toLowerCase().replace(/,/g,'.').replace(/\s+/g,'');
+  if(!t)return null;
+  if(/^(a|abs\.?|absent|absente|-|x)$/.test(t))return 'abs';
+  const d=D(id);
+  if(d.type==='min'){
+    let m=t.match(/^(\d{1,2})(?::|\.|'|’|min|m)(\d{2})(?:[.:](\d))?(?:"|''|s)?$/)||t.match(/^(\d{1,2})(\d{2})$/);
+    if(!m||+m[2]>59)return undefined;
+    return arr(+m[1]*60+ +m[2]+(m[3]?+m[3]/10:0));
+  }
+  const enCm=/cm$/.test(t);t=t.replace(/(cm|m|s|pts?)$/,'').replace(/^(\d+)m(\d{2})$/,'$1.$2');
+  if(!/^\d+(\.\d+)?$|^\.\d+$/.test(t))return undefined;
+  let v=parseFloat(t);
+  const entier=/^\d+$/.test(t);
+  if(d.type==='m'&&(enCm||(d.cm&&entier&&v>=20)))v/=100;
+  if(d.type==='s'&&entier&&v>=100)v/=100;
+  return v>0||d.type==='pts'?arr(v):undefined;
+}
+function ecrire(id,v){
+  if(v==null)return '';
+  if(v==='abs')return 'abs.';
+  const d=D(id);
+  if(d.type==='min'){const m=Math.floor(v/60),s=arr(v-m*60);return m+':'+(s<10?'0':'')+s}
+  const s=String(v),dec=(s.split('.')[1]||'').length;
+  return d.type==='pts'||(d.type==='m'&&!d.cm)?s:v.toFixed(Math.max(2,dec));
+}
+const douteux=(id,v)=>typeof v==='number'&&((D(id).min!=null&&v<D(id).min)||(D(id).max!=null&&v>D(id).max));
+const rang=(v,tous,desc)=>1+tous.filter(x=>desc?x>v:x<v).length;
+const coll=new Intl.Collator('fr',{numeric:true});
+const triNom=(a,b)=>coll.compare(a.nom,b.nom)||coll.compare(a.prenom,b.prenom);
+/* eleves:[{id,nom,prenom,genre,classe}], val(id,disc) ; mode 'completes' | 'commencees'
+   Rang par discipline et par genre ; sans résultat = nombre de classés + 1 ; total = somme des rangs. */
+function calculer(eleves,val,mode,ignores=3){
+  const genres=['G','F'].filter(g=>eleves.some(e=>e.genre===g));
+  const etat={};
+  for(const d of DISC){
+    const saisi=eleves.filter(e=>val(e.id,d.id)!=null).length;
+    const nums=g=>eleves.filter(e=>e.genre===g&&typeof val(e.id,d.id)==='number').length;
+    etat[d.id]={saisi,total:eleves.length,commence:genres.length>0&&genres.every(g=>nums(g)>0),complet:eleves.length>0&&saisi===eleves.length};
+  }
+  const retenues=DISC.filter(d=>etat[d.id].commence&&(mode==='commencees'||etat[d.id].complet)).map(d=>d.id);
+  const lignes=eleves.map(e=>({e,rangs:{},total:null,rang:null}));
+  for(const g of genres){
+    const L=lignes.filter(l=>l.e.genre===g);
+    for(const id of DISC.map(d=>d.id)){
+      const nums=L.map(l=>val(l.e.id,id)).filter(v=>typeof v==='number');
+      if(!nums.length)continue;
+      for(const l of L){const v=val(l.e.id,id);l.rangs[id]=typeof v==='number'?rang(v,nums,D(id).haut):nums.length+1}
+    }
+    if(!retenues.length)continue;
+    for(const l of L)l.total=retenues.reduce((s,id)=>s+l.rangs[id],0);
+    const tot=L.map(l=>l.total);
+    for(const l of L)l.rang=rang(l.total,tot,false);
+  }
+  const moy=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+  const classes=[...new Set(eleves.map(e=>e.classe))].sort(coll.compare).map(c=>{
+    const T=lignes.filter(l=>l.e.classe===c&&l.total!=null);
+    const t=T.map(l=>l.total).sort((a,b)=>a-b);
+    return {classe:c,n:t.length,garcons:moy(T.filter(l=>l.e.genre==='G').map(l=>l.total)),filles:moy(T.filter(l=>l.e.genre==='F').map(l=>l.total)),
+      moyenne:t.length>ignores?moy(t.slice(0,t.length-ignores)):null,rang:null};
+  });
+  const ms=classes.map(c=>c.moyenne).filter(x=>x!=null);
+  for(const c of classes)if(c.moyenne!=null)c.rang=rang(c.moyenne,ms,false);
+  classes.sort((a,b)=>(a.rang??999)-(b.rang??999)||coll.compare(a.classe,b.classe));
+  lignes.sort((a,b)=>(a.rang??9999)-(b.rang??9999)||triNom(a.e,b.e));
+  return {etat,retenues,lignes,classes};
+}
+</script>
+<script>
+// Données = un fichier .json (sur OneDrive ou ailleurs). Aucun accès réseau.
+// items : chemin -> [valeur, heure]. À la fusion, la valeur la plus récente l'emporte. null = effacé.
+// Chemins : meta, disc, partage (envois aux collègues), s/<élève>, r/<élève>/<discipline>
+const nid=()=>Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>(b%36).toString(36)).join('');
+let S=null,demo=false,fich={h:null,nom:'',etat:'aucun',msg:'',vu:0},surChange=()=>{},surEtat=()=>{};
+const PEUT=!!window.showSaveFilePicker; // Chrome et Edge : enregistrement direct dans le fichier
+const TYPES=[{description:'Joutes',accept:{'application/json':['.json']}}];
+
+function appliquer(o,p,v){
+  const[t,a,b]=p.split('/');
+  if(t==='meta'){if(v)o.meta=v}else if(t==='disc'){if(v)o.disc=v}else if(t==='partage'){if(v)o.partage=v}
+  else if(t==='s'){if(v)o.eleves[a]=v;else delete o.eleves[a]}
+  else if(t==='r'){if(v!=null)o.res[a+'/'+b]=v;else delete o.res[a+'/'+b]}
+}
+function depuis(j){
+  if(!j||j.format!=='joutes'||!j.id||typeof j.items!=='object')throw new Error('Ce fichier n’est pas un fichier de joutes');
+  const o={id:j.id,limite:Array.isArray(j.limite)?j.limite:null,items:{...j.items},meta:{titre:'Joutes',date:'',final:null,ignores:3},disc:MODELE.map(d=>({...d})),partage:{lien:'',envois:[]},eleves:{},res:{}};
+  for(const p in o.items)appliquer(o,p,o.items[p][0]);
+  return o;
+}
+const enJson=(o,limite)=>({format:'joutes',version:1,id:o.id,...(limite?{limite}:{}),items:limite?Object.fromEntries(Object.entries(o.items).filter(([p])=>p!=='partage'&&(!p.startsWith('r/')||limite.includes(p.split('/')[2])))):o.items});
+const texte=o=>JSON.stringify(enJson(o,o.limite));
+function nouveau(titre,disc){const t=Date.now();
+  return depuis({format:'joutes',id:nid(),items:{meta:[{titre,date:'',final:null,ignores:3,etape:2},t],disc:[disc.map(d=>({...d})),t]}})}
+// Fusionne j dans S ; renvoie le nombre de résultats ajoutés / remplacés.
+function fusionner(j){
+  if(j.format!=='joutes'||!j.items)throw new Error('Ce fichier n’est pas un fichier de joutes');
+  if(j.id!==S.id)throw new Error('Ce fichier vient d’un autre événement');
+  const r={n:0,ajoutes:0,remplaces:0};
+  for(const p in j.items){
+    const[t,a,b]=p.split('/');
+    // Un fichier limité n'apporte que les résultats de ses disciplines.
+    if(j.limite&&!S.limite&&(t!=='r'||!j.limite.includes(b)||!S.eleves[a]||!S.disc.some(d=>d.id===b)))continue;
+    const n=j.items[p],m=S.items[p];
+    if(m&&(m[1]>n[1]||(m[1]===n[1]&&JSON.stringify(m[0])>=JSON.stringify(n[0]))))continue;
+    const av=m?m[0]:null;S.items[p]=n;
+    if(JSON.stringify(av)===JSON.stringify(n[0]))continue;
+    appliquer(S,p,n[0]);r.n++;if(t==='r'){if(av==null)r.ajoutes++;else r.remplaces++}
+  }
+  return r;
+}
+function ecrireDonnees(o){
+  const t=Date.now();for(const p in o){S.items[p]=[o[p],Math.max(t,(S.items[p]?.[1]||0)+1)];appliquer(S,p,o[p])}
+  modifie();
+}
+function modifie(){if(demo)return;secours();if(fich.h){fich.etat='attente';clearTimeout(modifie.t);modifie.t=setTimeout(enregistrer,500)}else fich.etat='aucun';surEtat()}
+
+/* Copie de secours dans le navigateur, effacée par « Fermer ». */
+function secours(){try{localStorage.setItem('joutes.secours',JSON.stringify({nom:fich.nom,j:enJson(S,S.limite)}))}catch(e){}}
+function lireSecours(){try{const x=JSON.parse(localStorage.getItem('joutes.secours'));return x&&{nom:x.nom,o:depuis(x.j)}}catch(e){return null}}
+const idb=(mode,f)=>new Promise((ok,ko)=>{const r=indexedDB.open('joutes',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>ko(r.error);
+  r.onsuccess=()=>{const q=f(r.result.transaction('k',mode).objectStore('k'));q.onsuccess=()=>{ok(q.result);r.result.close()};q.onerror=()=>ko(q.error)}});
+const garderAcces=h=>idb('readwrite',s=>h?s.put(h,'h'):s.delete('h')).catch(()=>{});
+const dernierAcces=()=>idb('readonly',s=>s.get('h')).catch(()=>null);
+
+let enCours=null;
+function enregistrer(force){
+  if(enCours)return enCours.then(()=>fich.etat==='attente'?enregistrer():undefined);
+  if(!fich.h||demo||!S)return Promise.resolve();
+  return enCours=(async()=>{const moi=S,h=fich.h;
+    try{
+      let r={n:0};
+      if(!force){const t=await(await h.getFile()).text();if(S!==moi)return;
+        if(t.trim()){let j;try{j=JSON.parse(t)}catch(e){throw new Error('fichier illisible, réessayez dans un instant')}r=fusionner(j)}}
+      fich.etat='ecrit';const contenu=texte(moi),w=await h.createWritable();await w.write(contenu);await w.close();
+      const vu=(await h.getFile()).lastModified;if(S!==moi)return;
+      fich.vu=vu;fich.etat=contenu===texte(moi)?'ok':'attente';fich.msg=new Date().toLocaleTimeString('fr-CH',{hour:'2-digit',minute:'2-digit'});
+      if(r.n){secours();surChange()}
+    }catch(e){if(S===moi){fich.etat='erreur';fich.msg=e.name==='NotAllowedError'?'accès au fichier refusé':e.name==='NotFoundError'?'fichier déplacé ou supprimé':e.message}}
+  })().finally(()=>{enCours=null;surEtat();if(fich.etat==='attente'){clearTimeout(modifie.t);modifie.t=setTimeout(enregistrer,500)}});
+}
+// Quelqu'un d'autre a modifié le même fichier (OneDrive l'a synchronisé) : on fusionne.
+async function relire(){
+  if(!fich.h||enCours||!S||demo||fich.etat==='attente')return;
+  if(fich.etat==='erreur')return enregistrer();
+  try{const moi=S,f=await fich.h.getFile();if(f.lastModified===fich.vu)return;
+    const j=JSON.parse(await f.text());if(S!==moi||enCours)return;
+    fich.vu=f.lastModified;if(fusionner(j).n){secours();surChange()}
+  }catch(e){}
+}
+setInterval(()=>{if(!document.hidden)relire()},5000);
+
+async function autoriser(h){return(await h.queryPermission?.({mode:'readwrite'})??'granted')==='granted'||await h.requestPermission({mode:'readwrite'})==='granted'}
+async function ouvrirAcces(h){
+  if(!await autoriser(h))throw new Error('Accès au fichier refusé');
+  const f=await h.getFile(),o=depuis(JSON.parse(await f.text())),s=lireSecours();
+  S=o;fich={h,nom:h.name,etat:'ok',msg:new Date().toLocaleTimeString('fr-CH',{hour:'2-digit',minute:'2-digit'}),vu:f.lastModified};
+  garderAcces(h);
+  // Saisies restées dans la copie de secours (fermeture brusque)
+  if(s&&s.o.id===o.id&&!!s.o.limite===!!o.limite&&fusionner(enJson(s.o,s.o.limite)).n)modifie();else secours();
+}
+const choisir=multiple=>new Promise(ok=>{const i=document.createElement('input');i.type='file';i.accept='.json';i.multiple=!!multiple;i.onchange=()=>ok([...i.files]);i.oncancel=()=>ok([]);i.click()});
+async function ouvrirFichier(){
+  if(PEUT){const[h]=await showOpenFilePicker({types:TYPES});await ouvrirAcces(h);return true}
+  const[f]=await choisir();if(!f)return false;
+  S=depuis(JSON.parse(await f.text()));fich={h:null,nom:f.name,etat:'aucun',msg:'',vu:0};secours();return true;
+}
+const propre=s=>s.replace(/[\\/:*?"<>|]/g,'-');
+// Remplacer un fichier du même événement ne doit pas perdre ce qu'il contient.
+const memeEvenement=async h=>{try{const j=JSON.parse(await(await h.getFile()).text());return j.id===S.id?j:null}catch(e){return null}};
+async function enregistrerSous(){
+  const nom=fich.nom||propre(S.meta.titre)+'.json';
+  if(PEUT){const h=await showSaveFilePicker({suggestedName:nom,types:TYPES});fich={h,nom:h.name,etat:'attente',msg:'',vu:0};garderAcces(h);await enregistrer(!await memeEvenement(h))}
+  else{telecharger(nom,texte(S),'application/json');fich.nom=nom;fich.etat='copie';surEtat()}
+}
+function telecharger(nom,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=nom;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}
+async function fermer(){clearTimeout(modifie.t);if(fich.h){fich.etat='attente';await enregistrer();if(fich.etat==='erreur')throw new Error('Pas encore enregistré : '+fich.msg)}
+  localStorage.removeItem('joutes.secours');await garderAcces(null);S=null;fich={h:null,nom:'',etat:'aucun',msg:'',vu:0}}
+</script>
+<script>
+const $=(q,r=document)=>r.querySelector(q),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// page : 'config' (création, étapes 2 à 5) ou 'event' (saisie, vue d'ensemble, classements)
+const V={page:'event',etape:2,onglet:'saisie',venu:null,classeV:null,ouverte:null,disc:'haut',classe:null,vue:'G',disc2:'haut',genre2:'G',tous:false,mode:'completes',proj:0,feuilles:{classes:null,discs:null},apercu:null,reprise:null};
+const G={G:'Garçons',F:'Filles'};
+const eleves=()=>Object.entries(S.eleves).map(([id,e])=>({id,...e})).sort(triNom);
+const val=(i,d)=>S.res[i+'/'+d]??null;
+const classes=()=>[...new Set(eleves().map(e=>e.classe))].sort(coll.compare);
+const admin=()=>!S.limite;
+const dispo=()=>admin()?DISC:DISC.filter(d=>S.limite.includes(d.id));
+const ign=()=>S.meta.ignores??3;
+const fige=()=>!!S.meta.final;
+const calc=()=>calculer(eleves(),val,fige()?'commencees':V.mode,ign());
+const dire=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(dire.t);dire.t=setTimeout(()=>e.classList.remove('on'),3500)};
+const un=x=>x==null?'–':x.toLocaleString('fr-CH',{minimumFractionDigits:1,maximumFractionDigits:1});
+const heure=d=>new Date(d).toLocaleString('fr-CH',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const pl=(n,m)=>n+' '+m+(n>1?'s':'');
+
+function etatFichier(){
+  if(demo)return 'Démonstration, rien n’est enregistré';
+  if(fich.h)return fich.etat==='erreur'?'Problème : '+fich.msg:fich.etat==='ok'?`Enregistré dans ${fich.nom}, ${fich.msg}`:'Enregistrement…';
+  return fich.etat==='copie'?'Fichier téléchargé':'À enregistrer dans un fichier';
+}
+surEtat=()=>{const e=$('.sync');if(e)e.textContent=etatFichier()};
+surChange=()=>{ // ne jamais déranger une saisie en cours
+  const f=document.activeElement;
+  if(f&&f.matches('#app input,#app textarea,#app select')){
+    document.querySelectorAll('[data-el]').forEach(i=>{if(i!==f)montrerChamp(i,val(i.dataset.el,V.disc))});
+    surChange.attend=true;
+  }else rendre();
+};
+
+const ETAPES=['Événement','Fichier','Disciplines','Participants','Partage'];
+const enCreation=()=>!!S?.meta.etape; // pas encore terminée ; meta.etape = étape la plus avancée
+const rail=n=>`<nav class="etapes" aria-label="Étapes"><ol>${ETAPES.map((t,i)=>{const k=i+1,ok=S&&k>1&&(!enCreation()||k<=S.meta.etape),fait=S&&(k===1||!enCreation()||k<S.meta.etape);
+  return `<li><button data-a="etape" data-v="${k}" ${k===n?'aria-current="step"':''} ${ok?'':'disabled'} class="${fait?'fait':''}"><span class="no">${fait&&k!==n?'✓':k}</span>${t}</button></li>`}).join('')}</ol></nav>`;
+const railEvent=()=>`<nav aria-label="Rubriques">${[['saisie','Saisie'],['ensemble','Vue d’ensemble'],['classements','Classements']].map(([k,t])=>`<button data-a="onglet" data-v="${k}" ${V.onglet===k||(k==='saisie'&&V.onglet==='feuilles')?'aria-current="page"':''}>${t}</button>`).join('')}<div class="bas"><button data-a="modifier">Modifier l’événement</button><button data-a="fermer">${demo?'Quitter la démo':'Fermer'}</button></div></nav>`;
+const LOGO='<svg class="logo" viewBox="95 406 835 211.5" aria-hidden="true"><path d="M252 406H930L886 464.5H208ZM195 483H873L829 541.5H151ZM138 559.500H816L773 617.500H95Z"/></svg>';
+const cadre=(titre,nav,corps)=>`<header><div class="tete">${LOGO}<h1>${esc(titre)}</h1>${S?`<button class="sync" data-a="sauver" title="Enregistrer maintenant">${esc(etatFichier())}</button>`:''}</div></header><div class="corps">${nav}<main>${corps}</main></div>`;
+// Après l'ouverture d'un fichier : création à terminer ou page de l'événement
+function entrer(){V.classe=null;V.apercu=null;V.onglet='saisie';V.page=admin()&&enCreation()?'config':'event';V.etape=S.meta.etape||2}
+function rendre(){
+  surChange.attend=false;
+  if(!S){document.title='Joutes';$('#app').innerHTML=cadre('Joutes',rail(1),accueil());return}
+  document.title=S.meta.titre;
+  if(!admin()){V.page='event';if(V.onglet!=='feuilles')V.onglet='saisie'}
+  if(!dispo().some(d=>d.id===V.disc))V.disc=dispo()[0]?.id;
+  if(!DISC.some(d=>d.id===V.disc2))V.disc2=DISC[0]?.id;
+  const config=V.page==='config';
+  $('#app').innerHTML=cadre(S.meta.titre,!admin()?'':config?rail(V.etape):railEvent(),
+    config?`${{2:vFichier,3:vDisciplines,4:vEleves,5:vPartage}[V.etape]()}${bas()}`
+    :{saisie:vSaisie,ensemble:vEnsemble,classements:vResultats,feuilles:vFeuilles}[V.onglet]()+(admin()?'':pied()));
+  if(!$('#projection').hidden)projeter();
+}
+const accueil=()=>`<div class="marque">${LOGO}</div><h2 class="titre">Quel événement ?</h2><div class="choix">
+<section class="carte"><h3>Nouvel événement</h3><p>Vous choisissez le fichier, les disciplines, les participants, puis le partage avec vos collègues.</p><button class="b ${V.reprise?'':'p'}" data-a="creer">Créer un événement</button></section>
+<section class="carte"><h3>Événement existant</h3><p>${V.reprise?`Dernier fichier utilisé : <b>${esc(V.reprise)}</b>`:'Ouvrez le fichier .json de l’événement, ou celui que vous avez reçu pour la saisie.'}</p><div class="ligne">${V.reprise?'<button class="b p" data-a="reprendre">Reprendre</button>':''}<button class="b" data-a="ouvrir">Ouvrir un${V.reprise?' autre':''} fichier</button></div></section></div>
+<p class="petit">Les données restent dans votre fichier. Rien n’est envoyé sur Internet.${PEUT?'':' Avec ce navigateur, il faudra télécharger le fichier à la fin ; Chrome et Edge y enregistrent directement.'}</p>
+<div class="ligne"><button class="b" data-a="demo">Essayer avec des élèves fictifs</button>${V.installer?'<button class="b" data-a="installer">Installer l’application</button>':''}</div>`;
+// Bas de chaque étape
+function bas(){
+  if(!enCreation())return '<div class="suite"><button class="b p" data-a="onglet" data-v="saisie">Revenir à l’événement</button></div>';
+  const n=V.etape,pret={2:true,3:DISC.length>0,4:eleves().length>0||!!V.apercu?.ok.length,5:true}[n],
+    t={2:!fich.h&&PEUT&&!demo?'Créer le fichier et continuer':'Continuer',5:'Passer à la saisie'}[n]||'Continuer';
+  return `<div class="suite"><button class="b" data-a="${n===2?'fermer':'etape'}" data-v="${n-1}">${n===2?'Annuler':'← Retour'}</button><button class="b p" data-a="suivant" ${pret?'':'disabled'}>${t}</button></div>`;
+}
+const pied=()=>`<div class="carte" style="margin-top:18px">${fich.h?'<p>Tout s’enregistre dans le fichier. Vous pouvez fermer quand vous avez terminé.</p>':'<p><b>Quand vous avez terminé,</b> téléchargez le fichier et remettez-le dans le dossier partagé, à la place de l’ancien.</p>'}<div class="ligne">${fich.h?'':'<button class="b p" data-a="sauver">Enregistrer le fichier</button>'}<button class="b" data-a="fermer">Fermer</button></div></div>`;
+
+/* ---------- Saisie ---------- */
+const compte=(c,d)=>{const L=eleves().filter(e=>e.classe===c);return[L.filter(e=>val(e.id,d)!=null).length,L.length]};
+function vSaisie(){
+  const C=classes();
+  if(!C.length)return `<div class="carte"><h2>Aucun élève pour l’instant</h2><p>${admin()?'Ajoutez d’abord les participants.':'Ce fichier ne contient pas d’élèves. Demandez-en un nouveau à l’organisateur.'}</p>${admin()?'<button class="b p" data-a="etape" data-v="4">Ajouter les participants</button>':''}</div>`;
+  if(V.classe&&C.includes(V.classe))return vFiche(C);
+  const DD=dispo();
+  if(!DD.length)return '<div class="carte"><h2>Aucune discipline</h2><p>Ajoutez-en avec « Modifier l’événement ».</p></div>';
+  const cel=(c,d)=>{const[n,t]=compte(c,d.id);return `<td><button class="couloir ${n===t?'fini':n?'':'rien'}" style="--p:${n/t*100}%" data-a="fiche" data-c="${esc(c)}" data-d="${d.id}" aria-label="${esc(d.nom+', '+c+', '+n+' sur '+t)}">${n===t?'✓ ':''}${n}/${t}</button></td>`};
+  return `${fige()?`<div class="avis">Les résultats sont finaux, la saisie est fermée.${admin()?' Pour corriger, rouvrez-la dans Classements.':''}</div>`:''}
+  ${admin()?`<div class="carte ligne entre"><div><h2>Résultats de vos collègues</h2><div class="petit">Choisissez un ou plusieurs fichiers de saisie. Vous pouvez recommencer : la saisie la plus récente est gardée.</div></div><button class="b p" data-a="recuperer" ${fige()?'disabled':''}>Importer les fichiers</button></div>`:''}
+  <div class="carte"><div class="haut"><div class="ligne entre"><h2>${admin()?'Saisir une feuille':'Choisissez votre classe'}</h2><button class="b" data-a="onglet" data-v="feuilles">Imprimer les feuilles</button></div><div class="petit">Cliquez sur une case pour saisir. Elle indique combien d’élèves ont un résultat ou sont notés absents.</div></div>
+  <div class="defile"><table class="matrice"><thead><tr><th>Classe</th>${DD.map(d=>`<th class="c">${esc(d.court)}</th>`).join('')}</tr></thead><tbody>${C.map(c=>`<tr><th>${esc(c)}</th>${DD.map(d=>cel(c,d)).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+}
+function vFiche(C){
+  const d=D(V.disc),L=eleves().filter(e=>e.classe===V.classe),suiv=C[C.indexOf(V.classe)+1];
+  const grp=g=>{const M=L.filter(e=>e.genre===g);return M.length?`<section class="carte"><h3>${G[g]}</h3>${M.map(e=>{const v=val(e.id,d.id);
+    return `<div class="el"><label for="i${e.id}">${esc(e.nom)} ${esc(e.prenom)}</label><input id="i${e.id}" data-el="${e.id}" inputmode="decimal" autocomplete="off" enterkeyhint="next" class="${douteux(d.id,v)?'douteux':''}" value="${ecrire(d.id,v)}" ${fige()?'disabled':''}><button class="abs" data-a="abs" data-e="${e.id}" aria-pressed="${v==='abs'}" aria-label="Absent : ${esc(e.nom+' '+e.prenom)}" tabindex="-1" ${fige()?'disabled':''}>abs.</button><div class="msg">${douteux(d.id,v)?'Valeur inhabituelle, à vérifier':''}</div></div>`}).join('')}</section>`:''};
+  return `<div class="ligne entre haut"><div class="ligne"><button class="b" data-a="retour">← ${V.venu==='ensemble'?'Vue d’ensemble':'Toutes les classes'}</button><h2>${esc(d.nom)}, ${esc(V.classe)}</h2></div>
+  ${dispo().length>1?`<div class="seg">${dispo().map(x=>`<button data-a="fiche" data-d="${x.id}" data-c="${esc(V.classe)}" aria-pressed="${x.id===d.id}">${esc(x.court)}</button>`).join('')}</div>`:''}</div>
+  <p class="petit">Tapez par exemple ${exemple(d)}, puis Entrée pour passer à l’élève suivant. Tout est enregistré au fur et à mesure.</p>
+  <div class="saisie">${grp('F')}${grp('G')}</div>
+  <div class="ligne" style="margin-top:18px">${suiv?`<button class="b p" id="suite" data-a="fiche" data-c="${esc(suiv)}" data-d="${d.id}">Classe suivante : ${esc(suiv)}</button>`:'<button class="b p" id="suite" data-a="retour">Terminé</button>'}</div>`;
+}
+function montrerChamp(i,v){
+  i.value=ecrire(V.disc,v);const dt=douteux(V.disc,v),r=i.closest('.el');
+  i.className=dt?'douteux':'';$('.msg',r).textContent=dt?'Valeur inhabituelle, à vérifier':'';$('.abs',r).setAttribute('aria-pressed',v==='abs');
+}
+function valider(i){
+  if(!i.isConnected||fige())return true;
+  const id=i.dataset.el,av=val(id,V.disc);
+  if(i.value===ecrire(V.disc,av)){montrerChamp(i,av);return true}
+  const v=lire(V.disc,i.value);
+  if(v===undefined){i.className='faux';$('.msg',i.closest('.el')).textContent=`Non enregistré. Écrivez par exemple ${exemple(D(V.disc))}`;return false}
+  if(v!==av)ecrireDonnees({['r/'+id+'/'+V.disc]:v});
+  montrerChamp(i,v);return true;
+}
+
+/* ---------- Vue d'ensemble : tous les résultats d'une classe ---------- */
+function vEnsemble(){
+  const C=classes(),r=calc();if(!C.length)return '<div class="carte"><h2>Aucun résultat</h2><p>Ajoutez d’abord les participants.</p></div>';
+  if(!C.includes(V.classeV)&&V.classeV!=='*')V.classeV=C[0];
+  const par=Object.fromEntries(r.lignes.map(l=>[l.e.id,l])),tout=V.classeV==='*',L=eleves().filter(e=>tout||e.classe===V.classeV);
+  const T=g=>{const M=L.filter(e=>e.genre===g),top=Object.fromEntries(DISC.map(d=>[d.id,meilleur(d,M.map(e=>val(e.id,d.id)))]));return M.length?`<div class="carte defile"><h3>${G[g]}</h3><table class="liste ens"><thead><tr><th>Nom</th>${tout?'<th>Classe</th>':''}${DISC.map(d=>`<th class="n">${esc(d.court)} (${unite(d)})</th>`).join('')}<th class="n">Total</th><th class="n">Rang</th></tr></thead><tbody>${M.map(e=>{const l=par[e.id];
+    return `<tr><td><button class="nom" data-a="eleve" data-e="${e.id}">${esc(e.nom)} ${esc(e.prenom)}</button></td>${tout?`<td>${esc(e.classe)}</td>`:''}${DISC.map(d=>{const v=val(e.id,d.id);return `<td class="n"><button class="${v==null?'manque':douteux(d.id,v)?'douteux':typeof v==='number'&&v===top[d.id]?'top':''}" data-a="fiche" data-r="1" data-c="${esc(e.classe)}" data-d="${d.id}" data-e="${e.id}" aria-label="${esc(e.nom+' '+e.prenom+', '+d.nom+' : '+(v==null?'manque':ecrire(d.id,v)))}">${v==null?'–':ecrire(d.id,v)}</button></td>`}).join('')}<td class="n">${l.total??'–'}</td><td class="n"><b class="rang ${l.rang<4&&l.rang?'med'+l.rang:''}">${l.rang??'–'}</b></td></tr>`}).join('')}</tbody></table></div>`:''};
+  return `<div class="ligne haut"><div class="seg">${[...C,'*'].map(c=>`<button data-a="classev" data-v="${esc(c)}" aria-pressed="${V.classeV===c}">${c==='*'?'Toutes':esc(c)}</button>`).join('')}</div></div>
+  <p class="petit">Cliquez sur un nom pour voir l’élève, sur un résultat pour le corriger. En vert : le meilleur résultat du tableau. ${r.retenues.length?`Total et rang${fige()?'':' provisoires'}, parmi tous les garçons ou toutes les filles : ${esc(r.retenues.map(i=>D(i).court).join(', '))}.`:'Le total apparaît dès qu’une discipline est complète.'}</p>${T('F')}${T('G')}`;
+}
+
+/* ---------- Tuile d'un élève : ses résultats situés parmi tous les garçons ou toutes les filles ---------- */
+const meilleur=(d,L)=>{const N=L.filter(v=>typeof v==='number');return N.length?Math[d.haut?'max':'min'](...N):null};
+const DESSIN={
+ haut:'<path d="M4 21V8M20 21V8M4 12h16"/><path d="M7 20C7 4 13 1 17 7"/><path d="M17.6 3.4 17 7l-3.5-.7"/>',
+ long:'<path d="M2 20h6M12 20c1.5-1.5 3 1.500 4.500 0s3 1.500 4.500 0"/><path d="M5 16C7 5 14 4 17.500 14"/><path d="m13.800 12.600 3.700 1.400 1.700-3.600"/>',
+ m1000:'<rect x="2" y="5" width="20" height="14" rx="7"/><rect x="6" y="9" width="12" height="6" rx="3"/><path d="M12 15v4"/>',
+ balle:'<circle cx="16" cy="8" r="5"/><path d="M12.500 5c2 1.500 2.500 4 1.500 7.500M9 13l-6 6M7 9l-4 4M13 16l-4 4"/>',
+ sprint:'<circle cx="15.500" cy="4" r="2"/><path d="M6 10l3-3 4.500 1-3 6 4 2.500-1.500 5M10.500 14 8.500 17.500H4M13.500 8l2 3.500h4"/>',
+ chrono:'<circle cx="12" cy="14" r="7.500"/><path d="M12 14V9.500M9.500 3h5M12 3v3.500"/>',
+ m:'<path d="M2 8h20v8H2zM6 8v3M10 8v4M14 8v3M18 8v4"/>',
+ pts:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'};
+const icone=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${DESSIN[d.id]||DESSIN[d.type]||DESSIN.chrono}</svg>`;
+const ordinal=(r,g)=>r+(r===1?(g==='F'?'re':'er'):'e');
+// Un point par élève, le meilleur toujours à droite ; les résultats voisins s'empilent.
+function nuage(d,v,N){
+  const lo=Math.min(...N),hi=Math.max(...N),W=440,H=48,pas=8,x=u=>{const p=hi===lo?.5:(u-lo)/(hi-lo);return 8+Math.round((d.haut?p:1-p)*(W-16)/pas)*pas};
+  const piles={};for(const u of N)(piles[x(u)]||=[]).push(u);
+  const dy=Math.min(7.5,(H-12)/Math.max(...Object.values(piles).map(p=>p.length))),X=x(v);
+  const pts=Object.entries(piles).flatMap(([k,p])=>p.slice(+k===X?1:0).map((_,i)=>`<circle cx="${k}" cy="${(H-7-(i+(+k===X?1:0))*dy).toFixed(1)}" r="3.2"/>`)).join('');
+  const t=[...N].sort((a,b)=>a-b),m=t.length%2?t[(t.length-1)/2]:(t[t.length/2-1]+t[t.length/2])/2,q=d.haut?m:-m,vq=d.haut?v:-v;
+  return `<svg class="nuage" viewBox="0 0 ${W} ${H}" role="img" aria-label="${ecrire(d.id,v)} parmi ${N.length} résultats, de ${ecrire(d.id,d.haut?lo:hi)} à ${ecrire(d.id,d.haut?hi:lo)}"><path class="axe" d="M4 ${H-1}H${W-4}"/>${pts}<path class="moi" d="M${X} 3V${H-1}"/><circle class="moi" cx="${X}" cy="${H-7}" r="5.5"/></svg>
+  <div class="bornes"><span>${ecrire(d.id,d.haut?lo:hi)}</span><span>${vq>q?'Meilleur que la médiane':vq<q?'Moins bon que la médiane':'Égal à la médiane'} (${ecrire(d.id,arr(d.type==='min'?Math.round(m):Math.round(m*100)/100))})</span><span>Meilleur : ${ecrire(d.id,d.haut?hi:lo)}</span></div>`;
+}
+function tuile(id){
+  const r=calc(),l=r.lignes.find(x=>x.e.id===id);if(!l)return;
+  const e=l.e,tous=eleves().filter(x=>x.genre===e.genre),qui=e.genre==='F'?'filles':'garçons';
+  const lig=DISC.map(d=>{const v=val(id,d.id),N=tous.map(x=>val(x.id,d.id)).filter(x=>typeof x==='number'),ok=typeof v==='number',k=l.rangs[d.id];
+    return `<li><div class="res">${icone(d)}<b>${esc(d.nom)}</b>${ok?`<span class="val">${ecrire(d.id,v)} <small>${unite(d)}</small></span><span class="rang ${k<4?'med'+k:''}">${ordinal(k,e.genre)} sur ${N.length}</span>`:`<span class="petit">${v==='abs'?'Absent'+(e.genre==='F'?'e':''):'Pas encore de résultat'}</span>`}</div>${ok&&N.length>1?nuage(d,v,N):''}</li>`}).join('');
+  const D0=$('#tuile');D0.innerHTML=`<div class="tt"><div><h2 id="tuilenom">${esc(e.prenom)} ${esc(e.nom)}</h2><div class="petit">${esc(e.classe)}</div></div>${l.rang?`<div class="tot"><span class="rang ${l.rang<4?'med'+l.rang:''}">${ordinal(l.rang,e.genre)} sur ${tous.length} ${qui}</span><div class="petit">${fige()?'Rang final':'Rang provisoire'}, total ${l.total}</div></div>`:''}<button class="b" data-a="fertuile" aria-label="Fermer">✕</button></div>
+  <ul>${lig}</ul><p class="petit"><i class="pt"></i> Chaque point gris représente un résultat ${e.genre==='F'?'d’une fille':'d’un garçon'}, toutes classes confondues. Plus on est à droite, meilleur est le résultat.</p>`;
+  if(!D0.open)D0.showModal();D0.scrollTop=0;
+}
+
+/* ---------- Classements ---------- */
+function vResultats(){
+  const r=calc(),n=DISC.map(d=>r.etat[d.id]),manque=n.reduce((s,e)=>s+e.total-e.saisi,0);
+  if(!eleves().length)return '<div class="carte"><h2>Aucun résultat</h2><p>Ajoutez d’abord les participants.</p></div>';
+  const noms=esc(r.retenues.map(i=>D(i).court).join(', '));
+  const statut=fige()?`<div class="avis bon"><b>Résultats finaux</b>, arrêtés le ${heure(S.meta.final)}.</div>`:
+   `<div class="avis"><b>Résultats provisoires.</b> ${r.retenues.length?`Disciplines comptées : ${noms}.`:V.mode==='completes'?'Aucune discipline n’est encore complète.':'Aucun résultat saisi.'} ${manque?`Il manque ${pl(manque,'résultat')}.`:'Tout est saisi.'}</div>`;
+  const corps=V.vue==='C'?tClasses(r,true):V.vue==='D'?tDisc(r):tIndiv(r,V.vue,V.tous?1e9:10,true);
+  return `${statut}<div class="ligne entre haut"><div class="seg">${[['G','Garçons'],['F','Filles'],['C','Classes'],['D','Par discipline']].map(([k,t])=>`<button data-a="vue" data-v="${k}" aria-pressed="${V.vue===k}">${t}</button>`).join('')}</div>
+  <div class="ligne"><button class="b p" data-a="projeter" ${r.retenues.length?'':'disabled'}>Projeter</button><button class="b" data-a="compterendu" ${Object.keys(S.res).length?'':'disabled'} title="Tous les résultats, à imprimer ou à enregistrer en PDF">Compte rendu</button><button class="b" data-a="imprimer" ${r.retenues.length?'':'disabled'} title="Les classements seulement">Imprimer</button><button class="b" data-a="csv">Exporter pour Excel</button></div></div>
+  ${fige()?'':`<div class="ligne haut"><label for="mode" class="petit">Compter</label><select class="champ" id="mode" data-ch="mode"><option value="completes" ${V.mode==='completes'?'selected':''}>les disciplines complètes</option><option value="commencees" ${V.mode==='commencees'?'selected':''}>toutes les disciplines commencées</option></select>
+  ${V.mode==='commencees'&&manque?'<span class="petit">Les élèves pas encore saisis comptent comme derniers.</span>':''}</div>`}
+  <div class="carte defile">${corps}</div>
+  <div class="ligne">${fige()?'<button class="b" data-a="rouvrir">Rouvrir la saisie</button>':'<button class="b p" data-a="clore">Déclarer les résultats finaux</button>'}</div>`;
+}
+const cl=r=>r&&r<4?`class="r${r}"`:'';
+const nomClic=e=>`<button class="nom" data-a="eleve" data-e="${e.id}">${esc(e.nom)} ${esc(e.prenom)}</button>`;
+// L : [{e (élève) ou classe, rang, texte}] ; les ex æquo partagent une marche, une marche peut rester vide.
+const podium=L=>`<ol class="podium">${[2,1,3].map(k=>{const M=L.filter(x=>x.rang===k);return `<li class="p${k}" ${M.length?'':'aria-hidden="true"'}><div class="gens">${M.map(x=>x.e?`<div>${nomClic(x.e)}<div class="petit">${esc(x.e.classe)}</div></div>`:`<b class="nomc">${esc(x.classe)}</b>`).join('')}</div><div class="marche med${k}"><b>${k}</b><span>${M.length?M[0].texte:''}</span></div></li>`}).join('')}</ol>`;
+function tIndiv(r,g,max,bouton){
+  const T=r.lignes.filter(l=>l.e.genre===g&&l.total!=null),L=T.filter(l=>l.rang<=max&&(!bouton||l.rang>3)); // à l'écran, les trois premiers sont sur le podium
+  if(!T.length)return '<p>Pas encore de classement. Terminez une discipline ou comptez aussi celles qui sont commencées.</p>';
+  return `${bouton?podium(T.map(l=>({e:l.e,rang:l.rang,texte:'Total '+l.total}))):''}${L.length?`<table class="liste"><thead><tr><th>Rang</th><th>Nom</th><th>Classe</th>${r.retenues.map(i=>`<th class="n">${esc(D(i).court)}</th>`).join('')}<th class="n">Total</th></tr></thead><tbody>${L.map(l=>`<tr ${cl(l.rang)}><td class="rg">${l.rang}</td><td>${bouton?nomClic(l.e):`${esc(l.e.nom)} ${esc(l.e.prenom)}`}</td><td>${esc(l.e.classe)}</td>${r.retenues.map(i=>`<td class="n">${l.rangs[i]}</td>`).join('')}<td class="n"><b>${l.total}</b></td></tr>`).join('')}</tbody></table>`:''}
+  ${bouton?`<div class="ligne entre" style="margin-top:12px"><span class="petit">Les colonnes donnent le rang dans chaque discipline. Le plus petit total gagne. Cliquez sur un nom pour voir l’élève.</span>${T.length>10?`<button class="b" data-a="tous">${V.tous?'Montrer les 10 premiers':`Montrer les ${T.length} élèves`}</button>`:''}</div>`:''}`;
+}
+const tClasses=(r,ecran)=>{const L=r.classes.filter(c=>!ecran||!c.rang||c.rang>3),pod=ecran&&r.classes.some(c=>c.rang);return `${pod?podium(r.classes.map(c=>({classe:c.classe,rang:c.rang,texte:'Moyenne '+un(c.moyenne)}))):''}${L.length?`<table class="liste"><thead><tr><th>Rang</th><th>Classe</th><th class="n">Moyenne garçons</th><th class="n">Moyenne filles</th><th class="n">Moyenne de classe</th></tr></thead><tbody>${L.map(c=>`<tr ${cl(c.rang)}><td class="rg">${c.rang??'–'}</td><td>${esc(c.classe)}</td><td class="n">${un(c.garcons)}</td><td class="n">${un(c.filles)}</td><td class="n"><b>${un(c.moyenne)}</b></td></tr>`).join('')}</tbody></table>`:''}<p class="petit">Moyenne des totaux, ${ign()?`sans ${ign()>1?`les ${ign()} moins bons résultats`:'le moins bon résultat'} de la classe`:'tous les élèves comptent'}. La plus petite gagne.</p>`};
+function tDisc(r){
+  const d=V.disc2,L=r.lignes.filter(l=>l.e.genre===V.genre2&&typeof val(l.e.id,d)==='number').sort((a,b)=>a.rangs[d]-b.rangs[d]||triNom(a.e,b.e));
+  return `<div class="ligne haut"><div class="seg">${DISC.map(x=>`<button data-a="disc2" data-v="${x.id}" aria-pressed="${d===x.id}">${esc(x.court)}</button>`).join('')}</div><div class="seg">${['G','F'].map(g=>`<button data-a="genre2" data-v="${g}" aria-pressed="${V.genre2===g}">${G[g]}</button>`).join('')}</div></div>
+  ${L.length?podium(L.map(l=>({e:l.e,rang:l.rangs[d],texte:ecrire(d,val(l.e.id,d))+' '+unite(D(d))}))):'<p>Aucun résultat saisi.</p>'}${L.some(l=>l.rangs[d]>3)?`<table class="liste"><thead><tr><th>Rang</th><th>Nom</th><th>Classe</th><th class="n">Résultat (${unite(D(d))})</th></tr></thead><tbody>${L.filter(l=>l.rangs[d]>3).map(l=>`<tr><td class="rg">${l.rangs[d]}</td><td>${nomClic(l.e)}</td><td>${esc(l.e.classe)}</td><td class="n"><b>${ecrire(d,val(l.e.id,d))}</b></td></tr>`).join('')}</tbody></table>`:''}`;
+}
+const sousTitre=r=>fige()?'Résultats finaux':`Résultats provisoires, ${new Date().toLocaleTimeString('fr-CH',{hour:'2-digit',minute:'2-digit'})} (${r.retenues.map(i=>D(i).court).join(', ')})`;
+function projeter(){
+  const r=calc(),p=$('#projection'),ind=g=>r.lignes.filter(l=>l.e.genre===g&&l.rang&&l.rang<=5).map(l=>[l.rang,l.e.prenom+' '+l.e.nom,l.e.classe,l.total]);
+  const E=[['Classement des classes',r.classes.filter(c=>c.rang).map(c=>[c.rang,c.classe,'',un(c.moyenne)])],['Classement filles',ind('F')],['Classement garçons',ind('G')]];
+  V.proj=(V.proj+3)%3;const[t,L]=E[V.proj];
+  p.hidden=false;p.innerHTML=`<h2>${t}</h2><div class="sous">${esc(sousTitre(r))}</div><ol>${L.map(x=>`<li class="${x[0]===1?'un':''}"><b>${x[0]}</b><b>${esc(x[1])}</b><span>${esc(x[2])}</span><span>${x[3]}</span></li>`).join('')}</ol>
+  <div class="ligne"><button class="b" data-a="proj" data-v="-1">← Précédent</button><button class="b" data-a="proj" data-v="1">Suivant →</button><button class="b" data-a="finproj">Quitter</button></div>`;
+}
+function imprimer(html,paysage,marges){$('#papier').innerHTML=`<style>@page{size:A4 ${paysage?'landscape':'portrait'};margin:${paysage&&!marges?'0':'12mm'}}</style>`+html;setTimeout(()=>print(),60)}
+function impResultats(){
+  const r=calc(),t=esc(S.meta.titre),p=(h,c)=>`<div class="page"><h2>${t} : ${h}</h2><div class="petit">${esc(sousTitre(r))}</div>${c}</div>`;
+  imprimer(p('classes',tClasses(r))+p('filles',tIndiv(r,'F',1e9))+p('garçons',tIndiv(r,'G',1e9)));
+}
+/* Compte rendu : résumé, tous les résultats par classe, puis classement général avec les résultats. */
+function compteRendu(){
+  const r=calc(),t=esc(S.meta.titre),date=S.meta.date?new Date(S.meta.date+'T12:00').toLocaleDateString('fr-CH',{day:'numeric',month:'long',year:'numeric'}):'';
+  const statut=r.retenues.length?sousTitre(r):'Résultats provisoires, aucune discipline complète',nom=e=>`${esc(e.nom)} ${esc(e.prenom)}`;
+  const med=k=>`<b class="rang ${k&&k<4?'med'+k:''}">${k??'–'}</b>`;
+  const page=(h,c)=>`<div class="page cr"><div class="crt"><span>${t}</span><span>${esc(statut)}</span></div><h2>${h}</h2>${c}</div>`;
+  const table=(L,classe)=>`<table class="liste"><thead><tr>${classe?'<th>Rang</th>':''}<th>Nom</th>${classe?'<th>Classe</th>':''}${DISC.map(d=>`<th class="n">${esc(d.court)} <br>(${unite(d)})</th>`).join('')}<th class="n">Total</th>${classe?'':'<th class="n">Rang</th>'}</tr></thead><tbody>${L.map(l=>`<tr>${classe?`<td>${med(l.rang)}</td>`:''}<td>${nom(l.e)}</td>${classe?`<td style="white-space:nowrap">${esc(l.e.classe)}</td>`:''}${DISC.map(d=>{const v=val(l.e.id,d.id);return `<td class="n">${v==null?'–':ecrire(d.id,v)}<small>${typeof v==='number'?ordinal(l.rangs[d.id],l.e.genre).replace(/\D+/,'<sup>$&</sup>'):''}</small></td>`}).join('')}<td class="n">${l.total??'–'}</td>${classe?'':`<td class="n">${med(l.rang)}</td>`}</tr>`).join('')}</tbody></table>`;
+  const trois=(L,rg,tx)=>L.filter(l=>rg(l)&&rg(l)<4).sort((x,y)=>rg(x)-rg(y)||triNom(x.e,y.e)).map(l=>`<div>${rg(l)}. ${nom(l.e)} (${esc(l.e.classe)}) <b>${tx(l)}</b></div>`).join('')||'–';
+  const de=g=>r.lignes.filter(l=>l.e.genre===g),num=(g,d)=>de(g).filter(l=>typeof val(l.e.id,d.id)==='number');
+  const resume=`${date?`<p>${date}</p>`:''}${r.retenues.length?`<h3>Classement des classes</h3>${tClasses(r)}`:''}
+  <h3>Les trois premiers</h3><table class="liste trois"><thead><tr><th></th><th>Filles</th><th>Garçons</th></tr></thead><tbody>
+  ${r.retenues.length?`<tr><td><b>Classement général</b></td>${['F','G'].map(g=>`<td>${trois(de(g),l=>l.rang,l=>l.total)}</td>`).join('')}</tr>`:''}
+  ${DISC.map(d=>`<tr><td><b>${esc(d.nom)}</b></td>${['F','G'].map(g=>`<td>${trois(num(g,d),l=>l.rangs[d.id],l=>ecrire(d.id,val(l.e.id,d.id))+' '+unite(d))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const parClasse=classes().map(c=>page(`Classe ${esc(c)}`,['F','G'].map(g=>{const L=de(g).filter(l=>l.e.classe===c).sort((x,y)=>triNom(x.e,y.e));return L.length?`<h3>${G[g]}</h3>${table(L)}`:''}).join('')+'<p class="petit">En petit : le rang dans la discipline, parmi toutes les filles ou tous les garçons. abs. = absent, – = pas de résultat.</p>')).join('');
+  const general=r.retenues.length?['F','G'].filter(g=>de(g).length).map(g=>page(`Classement général, ${G[g].toLowerCase()}`,table(de(g),true)+'<p class="petit">Le total additionne les rangs des disciplines comptées. Le plus petit gagne.</p>')).join(''):'';
+  // Le titre de la page donne le nom du PDF.
+  const avant=document.title;document.title=propre(`${S.meta.titre} - compte rendu${fige()?'':' provisoire'}`);addEventListener('afterprint',()=>{document.title=avant},{once:true});
+  imprimer('<style>@page{@bottom-right{content:"Page " counter(page) " sur " counter(pages);font:9pt sans-serif;color:#555}}</style>'+page('Compte rendu',resume)+parClasse+general,DISC.length>6,true);
+}
+function csv(){
+  const r=calc(),q=x=>{let s=String(x??'');if(/^[=+@-]/.test(s))s="'"+s;return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s},L=[['Nom','Prénom','Genre','Classe',...DISC.flatMap(d=>[d.court,'rang']),'Total','Rang']];
+  for(const l of r.lignes)L.push([l.e.nom,l.e.prenom,l.e.genre,l.e.classe,...DISC.flatMap(d=>[ecrire(d.id,val(l.e.id,d.id)),l.rangs[d.id]??'']),l.total??'',l.rang??'']);
+  L.push([],['Classe','Moyenne garçons','Moyenne filles','Moyenne','Rang'],...r.classes.map(c=>[c.classe,...[c.garcons,c.filles,c.moyenne].map(x=>x==null?'':x.toFixed(2)),c.rang??'']));
+  telecharger(`${S.meta.titre} ${fige()?'finaux':'provisoires'}.csv`,'\ufeff'+L.map(l=>l.map(q).join(';')).join('\r\n'),'text/csv');
+}
+
+/* ---------- Élèves ---------- */
+const plat=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+function analyser(txt){
+  const L=txt.split(/\r?\n/).filter(l=>l.trim()).map(l=>l.split(l.includes('\t')?'\t':l.includes(';')?';':',').map(x=>x.trim().replace(/^"|"$/g,'')));
+  if(!L.length)return{ok:[],ko:[]};
+  let ix={nom:0,prenom:1,genre:2,classe:3},t=L[0].map(plat);const tr=re=>t.findIndex(x=>re.test(x));
+  const h={nom:tr(/^nom/),prenom:tr(/^prenom/),genre:tr(/^(genre|sexe)/),classe:tr(/^classe/)};
+  if(h.nom>=0&&h.prenom>=0){ix=h;L.shift()}
+  const ok=[],ko=[];
+  for(const c of L){const g=plat(c[ix.genre]||''),e={nom:c[ix.nom]||'',prenom:c[ix.prenom]||'',genre:/^(g|m|h)/.test(g)?'G':/^f/.test(g)?'F':'',classe:c[ix.classe]||''};
+    (e.nom&&e.prenom&&e.genre&&e.classe?ok:ko).push(e.nom&&e.prenom&&e.genre&&e.classe?e:c.join(' | '))}
+  return{ok,ko};
+}
+function vEleves(){
+  const E=eleves(),a=V.apercu;
+  return `<h2 class="titre">Qui participe ?</h2><div class="carte"><h3>${E.length?'Compléter ou mettre à jour la liste':'Coller la liste'}</h3><p>Dans Excel, copiez les colonnes Nom, Prénom, Genre (G ou F) et Classe, puis collez-les ici. Un élève déjà présent garde ses résultats ; sa classe est mise à jour.</p>
+  <textarea class="champ" id="colle" aria-label="Liste d’élèves" placeholder="Nom&#9;Prénom&#9;Genre&#9;Classe">${esc(a?.txt||'')}</textarea>
+  ${a?`<div class="avis ${a.ko.length?'':'bon'}" style="margin-top:10px">${pl(a.ok.length,'élève')} reconnus dans ${pl(new Set(a.ok.map(e=>e.classe)).size,'classe')}.${a.ko.length?` <b>${pl(a.ko.length,'ligne')} à corriger :</b><br>${a.ko.slice(0,8).map(esc).join('<br>')}`:''}</div>`:''}
+  <div class="ligne" style="margin-top:10px"><button class="b ${a?.ok.length?'':'p'}" data-a="analyser">Vérifier la liste</button>${a?.ok.length?`<button class="b p" data-a="importer">Enregistrer ${pl(a.ok.length,'élève')}</button>`:''}</div></div>
+  ${E.length?`<div class="carte"><div class="ligne entre haut"><h2>${pl(E.length,'élève')}</h2><button class="b" data-a="ajout">Ajouter un élève</button></div><div class="defile"><table><thead><tr><th>Nom</th><th>Prénom</th><th>Genre</th><th>Classe</th><th></th></tr></thead><tbody>${E.sort((x,y)=>coll.compare(x.classe,y.classe)||triNom(x,y)).map(e=>`<tr>${['nom','prenom'].map(k=>`<td><input class="champ" data-ch="eleve" data-e="${e.id}" data-k="${k}" aria-label="${k==='nom'?'Nom':'Prénom'}" value="${esc(e[k])}"></td>`).join('')}<td><select class="champ" data-ch="eleve" data-e="${e.id}" data-k="genre" aria-label="Genre">${['G','F'].map(g=>`<option ${g===e.genre?'selected':''}>${g}</option>`).join('')}</select></td><td><input class="champ" size="8" data-ch="eleve" data-e="${e.id}" data-k="classe" aria-label="Classe" value="${esc(e.classe)}"></td><td><button class="b danger" data-a="suppr" data-e="${e.id}">Retirer</button></td></tr>`).join('')}</tbody></table></div></div>`:''}`;
+}
+/* ---------- Feuilles : A4 paysage, filles à gauche, garçons à droite, à couper en deux fiches A5 ---------- */
+const MAXL=18; // lignes par fiche ; au-delà, une deuxième feuille
+function lotFiches(){
+  const f=V.feuilles,E=eleves(),P=[];
+  for(const d of dispo().filter(d=>!f.discs||f.discs.includes(d.id)))for(const c of classes().filter(c=>!f.classes||f.classes.includes(c))){
+    const F=E.filter(e=>e.classe===c&&e.genre==='F'),Ga=E.filter(e=>e.classe===c&&e.genre==='G'),n=Math.ceil(Math.max(F.length,Ga.length)/MAXL);
+    for(let k=0;k<n;k++)P.push({d,c,k,n,F:F.slice(k*MAXL,(k+1)*MAXL),G:Ga.slice(k*MAXL,(k+1)*MAXL)});
+  }
+  return P;
+}
+function vFeuilles(){
+  const C=classes(),f=V.feuilles,cs=f.classes||C,ds=f.discs||dispo().map(d=>d.id),n=lotFiches().length;
+  const cb=(k,v,t,on)=>`<label><input type="checkbox" data-ch="feuille" data-k="${k}" value="${esc(v)}" ${on?'checked':''}> ${esc(t)}</label>`;
+  return `<div class="ligne haut"><button class="b" data-a="onglet" data-v="saisie">← Saisie</button></div><div class="carte"><h2>Feuilles à remplir à la main</h2><p>Une feuille A4 par classe et par discipline : filles à gauche, garçons à droite. Coupez au milieu pour obtenir deux fiches A5.</p>
+  <h3>Disciplines</h3><div class="cases haut">${dispo().map(d=>cb('discs',d.id,d.nom,ds.includes(d.id))).join('')}</div><h3>Classes</h3><div class="cases haut">${C.map(c=>cb('classes',c,c,cs.includes(c))).join('')||'<span class="petit">Aucun élève</span>'}</div>
+  <button class="b p" data-a="impfeuilles" ${n?'':'disabled'}>Imprimer ${pl(n,'feuille')} A4</button></div>`;
+}
+function fiche({d,c,k,n},g,L,h){
+  if(!L.length)return '<section class="fiche"></section>';
+  // Avec plusieurs essais, le résultat retenu est souligné ou entouré à la main : pas de colonne en plus.
+  const nb=Math.max(1,d.essais||0),es=nb>1,tete=Array.from({length:nb},(_,i)=>`<th>${es?'Essai '+(i+1):'Résultat'} (${unite(d)})</th>`).join('');
+  // Un nom très long est réduit plutôt que coupé.
+  const max=es?16:27,tient=(t,pt)=>t.length>max?` style="font-size:${Math.min(h<10?pt-2:pt,pt*max/t.length).toFixed(1)}pt"`:'';
+  return `<section class="fiche ${es?'':'simple'} ${h<10?'serre':''}"><h2>${esc(d.nom)}</h2><h3>${G[g]} - ${esc(c)}${n>1?` (${k+1}/${n})`:''}</h3>
+  <table><colgroup><col class="cn">${'<col>'.repeat(nb)}</colgroup><thead><tr><th></th>${tete}</tr></thead><tbody>${L.map(e=>`<tr style="height:${h}mm"><td><div class="nm"><div><b${tient(e.nom,13)}>${esc(e.nom)}</b><span${tient(e.prenom,11.5)}>${esc(e.prenom)}</span></div><u></u></div></td>${`<td><i style="height:${(h-1.6).toFixed(1)}mm"></i></td>`.repeat(nb)}</tr>`).join('')}</tbody></table></section>`;
+}
+function impFeuilles(){
+  imprimer(lotFiches().map(p=>{const h=Math.min(15,Math.floor(1680/Math.max(p.F.length,p.G.length))/10);
+    return `<div class="a4">${fiche(p,'F',p.F,h)}${fiche(p,'G',p.G,h)}</div>`}).join(''),true);
+}
+/* ---------- Disciplines ---------- */
+const aDesRes=i=>Object.keys(S.res).some(k=>k.endsWith('/'+i));
+function vDisciplines(){
+  const ch=(t,x)=>`<label class="bloc">${t}${x}</label>`,inp=(d,k,v,x='')=>`<input class="champ" data-ch="disc" data-e="${d.id}" data-k="${k}" value="${esc(v)}" ${x}>`;
+  const reste=MODELE.filter(m=>!D(m.id)),vide=!Object.keys(S.res).length;
+  const reglages=d=>`<div class="regl"><div class="grille">${ch('Nom',inp(d,'nom',d.nom))}${ch('Nom court (colonnes)',inp(d,'court',d.court,'maxlength="14"'))}
+  ${ch('Mesure',`<select class="champ" data-ch="disc" data-e="${d.id}" data-k="type" ${aDesRes(d.id)?'disabled title="Des résultats existent déjà"':''}>${Object.entries(TYPE).map(([k,t])=>`<option value="${k}" ${k===d.type?'selected':''}>${t.nom}</option>`).join('')}</select>`)}
+  ${ch('Le meilleur est',`<select class="champ" data-ch="disc" data-e="${d.id}" data-k="haut"><option value="1" ${d.haut?'selected':''}>le plus grand</option><option value="" ${d.haut?'':'selected'}>le plus petit</option></select>`)}
+  ${ch('Essais sur la feuille',inp(d,'essais',d.essais||0,'type="number" min="0" max="5"'))}
+  ${ch('Signaler en dessous de',inp(d,'min',ecrire(d.id,d.min)))}${ch('Signaler au-dessus de',inp(d,'max',ecrire(d.id,d.max)))}</div>
+  <p>${d.type==='m'?`<label><input type="checkbox" data-ch="disc" data-e="${d.id}" data-k="cm" ${d.cm?'checked':''}> 345 veut dire 3.45 m</label>`:`<span class="petit">Saisie : ${exemple(d)}</span>`}</p></div>`;
+  return `<h2 class="titre">Quelles disciplines ?</h2>
+  ${fige()?'<div class="avis">Les résultats sont finaux. Rouvrez la saisie dans Classements pour modifier les disciplines.</div>':''}
+  <fieldset class="nu" ${fige()?'disabled':''}><div class="carte"><ul class="discs">${DISC.map((d,i)=>`<li><div class="ligne entre"><div><b>${esc(d.nom)}</b><div class="petit">${TYPE[d.type].nom}, le plus ${d.haut?'grand':'petit'} gagne${d.essais>1?`, ${d.essais} essais`:''}</div></div>
+  <span class="ligne"><button class="b" data-a="bouge" data-e="${d.id}" data-v="-1" ${i?'':'disabled'} aria-label="Monter ${esc(d.nom)}">↑</button><button class="b" data-a="bouge" data-e="${d.id}" data-v="1" ${i<DISC.length-1?'':'disabled'} aria-label="Descendre ${esc(d.nom)}">↓</button><button class="b" data-a="regler" data-e="${d.id}" aria-expanded="${V.ouverte===d.id}">${V.ouverte===d.id?'Replier':'Modifier'}</button><button class="b danger" data-a="supprdisc" data-e="${d.id}">Retirer</button></span></div>${V.ouverte===d.id?reglages(d):''}</li>`).join('')||'<li>Aucune discipline. Ajoutez-en au moins une.</li>'}</ul>
+  <div class="ligne ajout"><span class="petit">Ajouter :</span>${reste.map(m=>`<button class="b" data-a="remettre" data-e="${m.id}">+ ${esc(m.nom)}</button>`).join('')}<button class="b" data-a="ajoutdisc">+ Autre discipline</button></div>
+  ${vide?'<p class="petit">Vous avez déjà préparé un événement semblable ? <button class="lienb" data-a="discsde">Reprendre les disciplines de son fichier</button></p>':''}</div>
+  <div class="carte"><h3>Classement des classes</h3><label class="bloc" style="max-width:320px;margin-top:10px">Moins bons résultats ignorés par classe<input class="champ" type="number" min="0" max="20" data-ch="ignores" value="${ign()}"></label></div></fieldset>`;
+}
+/* ---------- Fichier de données ---------- */
+function vFichier(){
+  return `<h2 class="titre">Nom et fichier de données</h2><div class="carte"><div class="ligne"><label class="bloc large">Nom de l’événement<input class="champ" id="titre" data-ch="titre" value="${esc(S.meta.titre)}"></label><label class="bloc">Date<input type="date" class="champ" data-ch="date" value="${esc(S.meta.date)}"></label></div></div>
+  ${demo?'<div class="avis">Démonstration : rien n’est enregistré.</div>':`<div class="carte"><h3>Fichier de données</h3><p>${fich.h?`Tout s’enregistre au fur et à mesure dans <b>${esc(fich.nom)}</b>.`:PEUT?'Le fichier contiendra les participants et les résultats. Placez-le par exemple dans votre dossier OneDrive : tout s’y enregistrera au fur et à mesure.':'Ce navigateur ne peut pas écrire directement dans un fichier : téléchargez-le après chaque séance. Chrome et Edge le font tout seuls.'}</p>${fich.h||!PEUT?`<button class="b" data-a="sous">${fich.h?'Enregistrer sous un autre nom':'Télécharger le fichier'}</button>`:''}</div>`}`;
+}
+/* ---------- Partage : un envoi = des destinataires + des disciplines -> un fichier de saisie et un e-mail ---------- */
+const adresses=t=>String(t||'').split(/[\s,;]+/).filter(Boolean);
+const mailOk=m=>/^[^\s@<>"?&]+@[^\s@<>"?&]+\.[^\s@<>"?&]+$/.test(m);
+const discsEnvoi=x=>DISC.filter(d=>x.discs.includes(d.id));
+const nomSaisie=x=>propre(S.meta.titre+' - saisie '+discsEnvoi(x).map(d=>d.court).join(', '))+'.json';
+// Le fichier créé ne correspond plus si la liste ou les disciplines ont changé depuis.
+const perime=x=>x.pour!==discsEnvoi(x).map(d=>d.id).join()||Object.keys(S.items).some(p=>(p==='disc'||p.startsWith('s/'))&&S.items[p][1]>x.cree);
+const SITE='https://deterfint.github.io/joutes/'; // l'application vide, sans aucune donnée
+function message(x){
+  const l=S.partage.lien,n=x.fichier||nomSaisie(x),dd=discsEnvoi(x).map(d=>d.nom).join(', '),j=S.meta.date?new Date(S.meta.date+'T12:00').toLocaleDateString('fr-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).replace(',',''):'';
+  return{objet:`${S.meta.titre} : résultats à saisir (${discsEnvoi(x).map(d=>d.court).join(', ')})`,
+  corps:`Bonjour,
+
+Pouvez-vous saisir les résultats de vos élèves pour « ${S.meta.titre} »${j?`, avant le ${j}`:''} ?
+Discipline${discsEnvoi(x).length>1?'s':''} : ${dd}
+
+1. ${l?`Ouvrez le dossier partagé : ${l}`:'Enregistrez sur votre ordinateur le fichier joint.'}
+2. Ouvrez l’application avec Chrome ou Edge : ${SITE}
+3. Cliquez sur « Ouvrir un fichier » et choisissez « ${n} ».
+4. Choisissez votre classe et tapez les résultats.
+
+${l?'Si le dossier n’est pas synchronisé sur votre ordinateur, téléchargez le fichier .json, puis remettez-le complété dans le dossier.':'Quand vous avez terminé, renvoyez-moi le fichier .json.'}
+
+Merci et meilleures salutations`};
+}
+function vPartage(){
+  const P=S.partage;
+  return `<h2 class="titre">Faire saisir des résultats par d’autres personnes</h2><p class="intro">Facultatif. Chaque envoi donne un fichier limité aux disciplines choisies et un e-mail déjà rédigé.</p>
+  <div class="carte"><label class="bloc">Lien du dossier OneDrive partagé (conseillé)<input class="champ" type="url" data-ch="lien" value="${esc(P.lien)}" placeholder="https://…"></label><p class="petit">Mettez dans ce dossier les fichiers de saisie. Ils contiennent les noms des élèves : partagez-le seulement avec les personnes concernées. Sans lien, l’e-mail demande d’ouvrir une pièce jointe, que vous ajoutez vous-même.</p></div>
+  ${P.envois.map((x,i)=>{const M=adresses(x.emails),faux=M.filter(m=>!mailOk(m)),dd=discsEnvoi(x),ok=dd.length&&eleves().length,vieux=x.cree&&perime(x),m=message(x);
+  return `<section class="carte envoi"><div class="ligne entre"><h3>Envoi ${i+1}</h3><button class="b danger" data-a="supprenvoi" data-e="${x.id}">Retirer</button></div>
+  <label class="bloc">Adresses e-mail<input class="champ" data-ch="envoi" data-e="${x.id}" value="${esc(x.emails)}" placeholder="prenom.nom@exemple.ch, …" autocomplete="off"></label>${faux.length?`<div class="msg">Adresse à vérifier : ${esc(faux.join(', '))}</div>`:''}
+  <div class="cases">${DISC.map(d=>`<label><input type="checkbox" data-ch="envoidisc" data-e="${x.id}" value="${d.id}" ${x.discs.includes(d.id)?'checked':''}> ${esc(d.nom)}</label>`).join('')}</div>
+  <div class="ligne"><button class="b ${x.cree&&!vieux?'':'p'}" data-a="fichiersaisie" data-e="${x.id}" ${ok?'':'disabled'}>1. ${x.cree?'Recréer':'Créer'} le fichier de saisie</button>${x.cree&&!vieux&&M.length&&!faux.length?`<a class="b p" href="${esc(`mailto:${M.map(encodeURIComponent).join(',').replace(/%40/g,'@')}?subject=${encodeURIComponent(m.objet)}&body=${encodeURIComponent(m.corps.replace(/\n/g,'\r\n'))}`)}">2. Préparer l’e-mail</a>`:'<button class="b" disabled>2. Préparer l’e-mail</button>'}<button class="b" data-a="copiermsg" data-e="${x.id}" ${dd.length?'':'disabled'}>Copier le message</button></div>
+  ${x.cree?`<p class="petit">${vieux?'<b>Les disciplines ou les participants ont changé : recréez le fichier.</b>':`Fichier créé : ${esc(x.fichier)}. ${P.lien?'Vérifiez qu’il est dans le dossier partagé.':'Joignez-le à l’e-mail.'}`}</p>`:''}
+  ${dd.length?`<details ${V.msg===x.id?'open':''}><summary>Voir le message</summary><pre>${esc(m.objet)}\n\n${esc(m.corps)}</pre></details>`:''}</section>`}).join('')}
+  <button class="b ${P.envois.length?'':'p'}" data-a="ajoutenvoi">${P.envois.length?'Ajouter un autre envoi':'Préparer un envoi'}</button>`;
+}
+
+const envoi=i=>S.partage.envois.find(x=>x.id===i),majPartage=o=>ecrireDonnees({partage:{...S.partage,...o}}),majEnvoi=(i,o)=>majPartage({envois:S.partage.envois.map(x=>x.id===i?{...x,...o}:x)});
+/* ---------- Actions ---------- */
+const A={
+  creer(){S=nouveau('Joutes '+new Date().getFullYear(),MODELE);entrer();secours();rendre();$('#titre').focus();$('#titre').select()},
+  async installer(){const e=V.installer;V.installer=null;await e.prompt();rendre()},
+  etape(d){if(!S||+d.v<2)return;V.page='config';V.etape=+d.v;V.classe=null;V.apercu=null;rendre();scrollTo(0,0)},
+  modifier(){A.etape({v:2})},
+  async suivant(){
+    const n=V.etape;
+    if(n===2&&!demo&&PEUT&&!fich.h){await enregistrerSous();if(fich.etat==='erreur'){const m=fich.msg;rendre();throw new Error('Fichier non enregistré : '+m)}}
+    if(n===4&&$('#colle').value.trim()){const x=analyser($('#colle').value);if(x.ko.length||!x.ok.length){A.analyser();return dire('Corrigez la liste, puis continuez')}A.importer()}
+    if(n===5){ecrireDonnees({meta:{...S.meta,etape:null}});V.page='event';V.onglet='saisie'}
+    else{if((S.meta.etape||0)<=n)ecrireDonnees({meta:{...S.meta,etape:n+1}});V.etape=n+1;V.apercu=null}
+    rendre();scrollTo(0,0)},
+  demo(){lancerDemo();entrer();rendre()},
+  async reprendre(){const h=PEUT&&await dernierAcces();if(h)await ouvrirAcces(h);else{const s=lireSecours();S=s.o;fich.nom=s.nom}entrer();rendre()},
+  async ouvrir(){if(await ouvrirFichier()){entrer();rendre()}},
+  async sauver(){if(demo)return;if(!fich.h)await enregistrerSous();else{fich.etat='attente';await enregistrer()}rendre()},
+  async sous(){await enregistrerSous();rendre()},
+  async fermer(){if(demo){demo=false;S=null}else{if(!fich.h&&fich.etat!=='copie'&&eleves().length&&!confirm('Les dernières saisies ne sont pas dans un fichier et seront perdues. Fermer quand même ?'))return;await fermer()}
+    Object.assign(V,{page:'event',venu:null,classeV:null,ouverte:null,classe:null,onglet:'saisie',reprise:null,apercu:null,feuilles:{classes:null,discs:null}});rendre()},
+  async discsde(){const f=PEUT?await(await showOpenFilePicker({types:TYPES}))[0].getFile():(await choisir())[0];if(!f)return;const o=depuis(JSON.parse(await f.text()));
+    ecrireDonnees({disc:o.disc.map(d=>({...d})),meta:{...S.meta,ignores:o.meta.ignores??3}});V.ouverte=null;rendre();dire(pl(DISC.length,'discipline')+' reprises de '+f.name)},
+  ajoutenvoi(){const p=S.partage,pris=p.envois.flatMap(x=>x.discs),i=nid(),d=DISC.find(d=>!pris.includes(d.id));majPartage({envois:[...p.envois,{id:i,emails:'',discs:d?[d.id]:[],fichier:'',pour:'',cree:0}]});rendre();$(`[data-ch=envoi][data-e="${i}"]`).focus()},
+  supprenvoi(d){majPartage({envois:S.partage.envois.filter(x=>x.id!==d.e)});rendre()},
+  async copiermsg(d){const m=message(envoi(d.e));await navigator.clipboard.writeText(m.objet+'\n\n'+m.corps);dire('Message copié')},
+  async fichiersaisie(d){const x=envoi(d.e),l=discsEnvoi(x).map(y=>y.id);let nom=nomSaisie(x);
+    if(PEUT){const h=await showSaveFilePicker({suggestedName:nom,types:TYPES});if(fich.h&&await fich.h.isSameEntry?.(h))throw new Error('C’est votre fichier de données : choisissez un autre nom');
+      const j=await memeEvenement(h);if(j&&!j.limite)throw new Error('C’est un fichier de données complet : choisissez un autre nom');if(j&&fusionner(j).n)modifie();const w=await h.createWritable();await w.write(JSON.stringify(enJson(S,l)));await w.close();nom=h.name}
+    else telecharger(nom,JSON.stringify(enJson(S,l)),'application/json');
+    majEnvoi(d.e,{fichier:nom,pour:l.join(),cree:Date.now()});rendre();dire('Fichier de saisie créé')},
+  async recuperer(){const F=PEUT?await Promise.all((await showOpenFilePicker({types:TYPES,multiple:true})).map(h=>h.getFile())):await choisir(true);if(F.length)await recevoir(F)},
+  bouge(d){const L=[...DISC],i=L.findIndex(x=>x.id===d.e),[x]=L.splice(i,1);L.splice(i+ +d.v,0,x);ecrireDonnees({disc:L});rendre()},
+  ajoutdisc(){const i='d'+nid();ecrireDonnees({disc:[...DISC,{id:i,nom:'Nouvelle discipline',court:'Nouvelle',type:'m',haut:true,cm:false,essais:0,min:null,max:null}]});V.ouverte=i;rendre();const c=$(`[data-e="${i}"]`);c.scrollIntoView({block:'center'});c.focus();c.select()},
+  remettre(d){ecrireDonnees({disc:[...DISC,{...MODELE.find(m=>m.id===d.e)}]});rendre()},
+  regler(d){V.ouverte=V.ouverte===d.e?null:d.e;rendre();$(`[data-a=regler][data-e="${d.e}"]`).focus()},
+  supprdisc(d){const x=D(d.e),o={};if(aDesRes(d.e)&&!confirm(`Retirer « ${x.nom} » et tous ses résultats ?`))return;
+    for(const k in S.res)if(k.endsWith('/'+d.e))o['r/'+k]=null;o.disc=DISC.filter(y=>y.id!==d.e);ecrireDonnees(o);V.feuilles.discs=null;rendre()},
+  onglet(d){V.page='event';V.venu=null;V.onglet=d.v;V.classe=null;V.apercu=null;rendre();scrollTo(0,0)},
+  eleve(d){tuile(d.e)},fertuile(){$('#tuile').close()},
+  classev(d){V.classeV=d.v;rendre()},
+  fiche(d){if(d.r){V.venu='ensemble';V.onglet='saisie'}V.disc=d.d;V.classe=d.c;rendre();scrollTo(0,0);if(d.e)return $('#i'+d.e)?.focus();const L=[...document.querySelectorAll('[data-el]')];(L.find(i=>!i.value)||L[0])?.focus()},
+  retour(){if(V.venu)V.onglet=V.venu;V.venu=null;V.classe=null;rendre()},
+  abs(d){const v=val(d.e,V.disc)==='abs'?null:'abs';ecrireDonnees({['r/'+d.e+'/'+V.disc]:v});montrerChamp($('#i'+d.e),v)},
+  vue(d){V.vue=d.v;rendre()},disc2(d){V.disc2=d.v;rendre()},genre2(d){V.genre2=d.v;rendre()},tous(){V.tous=!V.tous;rendre()},
+  projeter(){V.proj=0;projeter();document.documentElement.requestFullscreen?.().catch(()=>{})},
+  proj(d){V.proj+=+d.v;projeter()},
+  finproj(){$('#projection').hidden=true;if(document.fullscreenElement)document.exitFullscreen()},
+  imprimer:impResultats,compterendu:compteRendu,csv,impfeuilles:impFeuilles,
+  clore(){const r=calculer(eleves(),val,'commencees',ign()),m=DISC.filter(d=>r.etat[d.id].saisi<r.etat[d.id].total).map(d=>`${d.court} : ${r.etat[d.id].total-r.etat[d.id].saisi}`);
+    const nc=DISC.filter(d=>!r.etat[d.id].commence).map(d=>d.court);
+    if(!r.retenues.length)return dire('Aucun résultat à classer');
+    if(confirm((m.length?'Il manque des résultats ('+m.join(', ')+'). Ces élèves seront classés derniers de la discipline.\n'+(nc.length?'Non comptées, faute de résultats chez les garçons ou chez les filles : '+nc.join(', ')+'.\n':'')+'\n':'')+'Déclarer les résultats finaux et fermer la saisie ?')){ecrireDonnees({meta:{...S.meta,final:Date.now()}});rendre()}},
+  rouvrir(){ecrireDonnees({meta:{...S.meta,final:null}});rendre()},
+  analyser(){const txt=$('#colle').value;V.apercu={txt,...analyser(txt)};rendre()},
+  importer(){const txt=$('#colle').value,cle=e=>plat(e.nom)+'|'+plat(e.prenom),par={},o={};
+    for(const e of eleves())(par[cle(e)]||=[]).push(e);
+    for(const e of analyser(txt).ok){const c=par[cle(e)]||[];let i=c.findIndex(x=>x.classe===e.classe);if(i<0)i=0;const v=c.splice(i,1)[0];o['s/'+(v?.id||nid())]=e}
+    ecrireDonnees(o);V.apercu=null;rendre();dire(pl(Object.keys(o).length,'élève')+' enregistrés')},
+  ajout(){const i=nid();ecrireDonnees({['s/'+i]:{nom:'Nouveau',prenom:'Élève',genre:'G',classe:classes()[0]||''}});rendre();const c=$(`[data-e="${i}"]`);c.scrollIntoView({block:'center'});c.focus();c.select()},
+  suppr(d){const e=S.eleves[d.e];if(!confirm(`Retirer ${e.nom} ${e.prenom} et ses résultats ?`))return;const o={['s/'+d.e]:null};for(const x of DISC)if(val(d.e,x.id)!=null)o['r/'+d.e+'/'+x.id]=null;ecrireDonnees(o);rendre()},
+};
+const agir=async f=>{try{await f()}catch(e){if(e.name!=='AbortError')dire(e instanceof SyntaxError?'Ce fichier est illisible':e.message)}};
+async function recevoir(F){let a=0,r=0;const ko=[];
+  for(const f of F)try{const x=fusionner(JSON.parse(await f.text()));a+=x.ajoutes;r+=x.remplaces}catch(e){ko.push(f.name+' : '+(e instanceof SyntaxError?'illisible':e.message))}
+  if(a+r)modifie();V.onglet='saisie';V.venu=null;V.classe=null;rendre();dire(`${a} résultat${a>1?'s':''} ajouté${a>1?'s':''}, ${r} remplacé${r>1?'s':''}`+(ko.length?'. '+ko.join('. '):''))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)agir(()=>A[b.dataset.a]({...b.dataset}))});
+// Version en ligne : Chrome et Edge signalent que l'app peut être installée.
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();V.installer=e;if(!S)rendre()});
+$('#tuile').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+document.addEventListener('focusin',e=>{if(e.target.dataset.el)e.target.select()});
+document.addEventListener('focusout',e=>{if(e.target.dataset?.el)valider(e.target);if(surChange.attend)setTimeout(()=>{if(surChange.attend&&!document.activeElement.matches('input,textarea,select'))rendre()},150)});
+document.addEventListener('keydown',e=>{
+  if(!$('#projection').hidden){if(e.key==='ArrowRight'||e.key===' ')A.proj({v:1});else if(e.key==='ArrowLeft')A.proj({v:-1});else if(e.key==='Escape')A.finproj();else return;e.preventDefault();return}
+  if(!e.target.dataset?.el||!['Enter','ArrowDown','ArrowUp'].includes(e.key))return;
+  e.preventDefault();if(!valider(e.target))return;
+  const L=[...document.querySelectorAll('[data-el]')],i=L.indexOf(e.target)+(e.key==='ArrowUp'?-1:1);
+  (L[i]||(i>0?$('#suite'):null))?.focus();
+});
+document.addEventListener('change',async e=>{const t=e.target,d=t.dataset;
+  if(d.ch==='mode'){V.mode=t.value;rendre()}
+  if(d.ch==='lien'){const v=t.value.trim();if(v&&!/^https:\/\/\S+$/.test(v)){t.value=S.partage.lien;return dire('Collez un lien qui commence par https://')}majPartage({lien:v});rafraichir()}
+  if(d.ch==='envoi'){majEnvoi(d.e,{emails:adresses(t.value).join(', ')});rafraichir()}
+  if(d.ch==='envoidisc'){majEnvoi(d.e,{discs:[...document.querySelectorAll(`[data-ch=envoidisc][data-e="${d.e}"]:checked`)].map(x=>x.value)});rendre();$(`[data-ch=envoidisc][data-e="${d.e}"][value="${t.value}"]`)?.focus()}
+  if(d.ch==='ignores')ecrireDonnees({meta:{...S.meta,ignores:Math.max(0,Math.min(20,parseInt(t.value)||0))}}),rendre();
+  if(d.ch==='disc'){const x={...D(d.e)},k=d.k;
+    if(k==='cm')x.cm=t.checked;else if(k==='haut')x.haut=!!t.value;else if(k==='essais')x.essais=Math.max(0,Math.min(5,parseInt(t.value)||0));
+    else if(k==='type'){x.type=t.value;x.haut=!/^(s|min)$/.test(t.value);x.cm=false;x.min=x.max=null}
+    else if(k==='min'||k==='max'){const v=lire(d.e,t.value);if(v===undefined||v==='abs'){t.value=ecrire(d.e,x[k]);return dire('Écrivez par exemple '+exemple(x))}x[k]=v}
+    else{const v=t.value.trim();if(!v){t.value=x[k];return dire('Ce champ ne peut pas être vide')}x[k]=v;if(k==='nom'&&x.court==='Nouvelle')x.court=v.slice(0,14)}
+    ecrireDonnees({disc:DISC.map(y=>y.id===d.e?x:y)});const suite=document.activeElement?.dataset;rendre();
+    if(suite?.k)$(`[data-ch=disc][data-e="${suite.e}"][data-k="${suite.k}"]`)?.focus()}
+  if(d.ch==='titre'){ecrireDonnees({meta:{...S.meta,titre:t.value.trim()||'Joutes'}});$('.tete h1').textContent=document.title=S.meta.titre}
+  if(d.ch==='date')ecrireDonnees({meta:{...S.meta,date:t.value}});
+  if(d.ch==='eleve'){const v=t.value.trim();if(!v){t.value=S.eleves[d.e][d.k];return dire('Ce champ ne peut pas être vide')}ecrireDonnees({['s/'+d.e]:{...S.eleves[d.e],[d.k]:v}})}
+  if(d.ch==='feuille'){const f=V.feuilles;f[d.k]=[...document.querySelectorAll(`[data-k="${d.k}"]:checked`)].map(x=>x.value);rendre()}
+});
+
+// Redessine sans avaler le clic qui a fait quitter le champ.
+function rafraichir(){setTimeout(()=>{const f=document.activeElement?.dataset,q=f?.ch&&`[data-ch="${f.ch}"]${f.e?`[data-e="${f.e}"]`:''}`;rendre();if(q)$(q)?.focus()},200)}
+document.addEventListener('paste',e=>{if(e.target.id==='colle')setTimeout(()=>A.analyser())});
+function lancerDemo(){
+  demo=true;let g=7;const h=()=>(g=(g*16807)%2147483647)/2147483647,N='Rochat Favre Blanc Martin Dubois Pittet Cuendet Monnier Jaquet Bovay Chapuis Gilliéron Morel Perret Renaud'.split(' '),PG='Noah Liam Luca Elio Nathan Samuel Théo Arthur Malik Adam'.split(' '),PF='Emma Mia Léa Zoé Alice Lina Nora Chloé Inès Jade'.split(' ');
+  S=nouveau('Joutes 7-8P (démo)',MODELE);S.meta.etape=null;let i=0;
+  for(const c of['7P/1','7P/2','7P/3','8P/4','8P/5','7-8P/EI'])for(let k=0;k<20;k++){const id='d'+i++,ge=k%2?'F':'G',f=h()*.6+h()*.4;
+    S.eleves[id]={nom:N[Math.floor(h()*15)],prenom:(ge==='G'?PG:PF)[Math.floor(h()*10)],genre:ge,classe:c};
+    const p={haut:Math.round((.8+f*.6)*20)/20,long:arr(Math.round((2.2+f*2+h()*.4)*100)/100),m1000:Math.round(390-f*150+h()*20),balle:Math.round((10+f*30+h()*6)*2)/2,sprint:Math.round((12.6-f*3.4+h()*.5)*100)/100};
+    for(const d in p){if(d==='sprint'&&c>'8')continue;if(d==='balle'&&c==='7P/3')continue;S.res[id+'/'+d]=h()<.03?'abs':p[d]}}
+}
+// Afficher d'abord ; le dernier fichier utilisé est proposé dès que le navigateur répond.
+rendre();(async()=>{const s=lireSecours(),h=PEUT&&await dernierAcces();if(S)return;V.reprise=h?h.name:s?s.nom||s.o.meta.titre:null;if(V.reprise)rendre()})();
+</script>
+
+<script>navigator.serviceWorker?.register('sw.js').catch(()=>{})</script>
+</body></html>
