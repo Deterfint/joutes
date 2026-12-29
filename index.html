@@ -261,7 +261,8 @@ async function ouvrirAcces(h){
   // Saisies restées dans la copie de secours (fermeture brusque)
   if(s&&s.o.id===o.id&&!!s.o.limite===!!o.limite&&fusionner(enJson(s.o,s.o.limite)).n)modifie();else secours();
 }
-const choisir=multiple=>new Promise(ok=>{const i=document.createElement('input');i.type='file';i.accept='.json';i.multiple=!!multiple;i.onchange=()=>ok([...i.files]);i.oncancel=()=>ok([]);i.click()});
+const choisir=multiple=>new Promise((ok,ko)=>{const i=document.createElement('input');i.type='file';i.accept='.json';i.multiple=!!multiple;i.hidden=true;const fin=L=>{i.remove();ok(L)};i.onchange=async()=>{try{fin(await Promise.all([...i.files].map(async f=>{const t=await f.text();return{name:f.name,text:async()=>t}})))}catch(e){i.remove();ko(new Error('Fichier illisible, réessayez ('+e.name+')'))}};i.oncancel=()=>fin([]);
+  document.body.append(i);i.click()}); // rattaché à la page : sinon Safari (iPad) l'oublie et ne répond pas
 async function ouvrirFichier(){
   if(PEUT){const[h]=await showOpenFilePicker({types:TYPES});await ouvrirAcces(h);return true}
   const[f]=await choisir();if(!f)return false;
@@ -273,9 +274,13 @@ const memeEvenement=async h=>{try{const j=JSON.parse(await(await h.getFile()).te
 async function enregistrerSous(){
   const nom=fich.nom||propre(S.meta.titre)+'.json';
   if(PEUT){const h=await showSaveFilePicker({suggestedName:nom,types:TYPES});fich={h,nom:h.name,etat:'attente',msg:'',vu:0};garderAcces(h);await enregistrer(!await memeEvenement(h))}
-  else{telecharger(nom,texte(S),'application/json');fich.nom=nom;fich.etat='copie';surEtat()}
+  else{if(PARTAGE)await partager(nom,texte(S));else telecharger(nom,texte(S),'application/json');fich.nom=nom;fich.etat='copie';surEtat()}
 }
-function telecharger(nom,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=nom;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}
+// iPad, iPhone : menu de partage (Fichiers, OneDrive, Mail) plutôt qu'un téléchargement
+const enFichier=(nom,t)=>new File([t],nom,{type:'application/json'});
+const PARTAGE=!PEUT&&navigator.maxTouchPoints>1&&!!navigator.canShare?.({files:[enFichier('a.json','{}')]});
+const partager=(nom,t)=>navigator.share({files:[enFichier(nom,t)]});
+function telecharger(nom,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=nom;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
 async function fermer(){clearTimeout(modifie.t);if(fich.h){fich.etat='attente';await enregistrer();if(fich.etat==='erreur')throw new Error('Pas encore enregistré : '+fich.msg)}
   localStorage.removeItem('joutes.secours');await garderAcces(null);S=null;fich={h:null,nom:'',etat:'aucun',msg:'',vu:0}}
 </script>
@@ -300,7 +305,7 @@ const pl=(n,m)=>n+' '+m+(n>1?'s':'');
 function etatFichier(){
   if(demo)return 'Démonstration, rien n’est enregistré';
   if(fich.h)return fich.etat==='erreur'?'Problème : '+fich.msg:fich.etat==='ok'?`Enregistré dans ${fich.nom}, ${fich.msg}`:'Enregistrement…';
-  return fich.etat==='copie'?'Fichier téléchargé':'À enregistrer dans un fichier';
+  return fich.etat==='copie'?PARTAGE?'Fichier enregistré':'Fichier téléchargé':'À enregistrer dans un fichier';
 }
 surEtat=()=>{const e=$('.sync');if(e)e.textContent=etatFichier()};
 surChange=()=>{ // ne jamais déranger une saisie en cours
@@ -336,7 +341,7 @@ function rendre(){
 const accueil=()=>`<h2 class="titre">Quel événement ?</h2><div class="choix">
 <section class="carte"><h3>Nouvel événement</h3><p>Vous choisissez le fichier, les disciplines, les participants, puis le partage avec vos collègues.</p><button class="b ${V.reprise?'':'p'}" data-a="creer">Créer un événement</button></section>
 <section class="carte"><h3>Événement existant</h3><p>${V.reprise?`Dernier fichier utilisé : <b>${esc(V.reprise)}</b>`:'Ouvrez le fichier .json de l’événement, ou celui que vous avez reçu pour la saisie.'}</p><div class="ligne">${V.reprise?'<button class="b p" data-a="reprendre">Reprendre</button>':''}<button class="b" data-a="ouvrir">Ouvrir un${V.reprise?' autre':''} fichier</button></div></section></div>
-<p class="petit">Les données restent dans votre fichier. Rien n’est envoyé sur Internet.${PEUT?'':' Avec ce navigateur, il faudra télécharger le fichier à la fin ; Chrome et Edge y enregistrent directement.'}</p>
+<p class="petit">Les données restent dans votre fichier. Rien n’est envoyé sur Internet.${PEUT?'':` Avec ce navigateur, il faudra ${PARTAGE?'enregistrer':'télécharger'} le fichier à la fin ; Chrome et Edge y enregistrent directement.`}</p>
 <div class="ligne"><button class="b" data-a="demo">Essayer avec des élèves fictifs</button>${V.installer?'<button class="b" data-a="installer">Installer l’application</button>':''}</div>`;
 // Bas de chaque étape
 function bas(){
@@ -345,7 +350,7 @@ function bas(){
     t={2:!fich.h&&PEUT&&!demo?'Créer le fichier et continuer':'Continuer',5:'Passer à la saisie'}[n]||'Continuer';
   return `<div class="suite"><button class="b" data-a="${n===2?'fermer':'etape'}" data-v="${n-1}">${n===2?'Annuler':'← Retour'}</button><button class="b p" data-a="suivant" ${pret?'':'disabled'}>${t}</button></div>`;
 }
-const pied=()=>`<div class="carte" style="margin-top:18px">${fich.h?'<p>Tout s’enregistre dans le fichier. Vous pouvez fermer quand vous avez terminé.</p>':'<p><b>Quand vous avez terminé,</b> téléchargez le fichier et remettez-le dans le dossier partagé, à la place de l’ancien.</p>'}<div class="ligne">${fich.h?'':'<button class="b p" data-a="sauver">Enregistrer le fichier</button>'}<button class="b" data-a="fermer">Fermer</button></div></div>`;
+const pied=()=>`<div class="carte" style="margin-top:18px">${fich.h?'<p>Tout s’enregistre dans le fichier. Vous pouvez fermer quand vous avez terminé.</p>':`<p><b>Quand vous avez terminé,</b> ${PARTAGE?'enregistrez le fichier : remettez-le dans le dossier partagé, à la place de l’ancien, ou envoyez-le par e-mail.':'téléchargez le fichier et remettez-le dans le dossier partagé, à la place de l’ancien.'}</p>`}<div class="ligne">${fich.h?'':'<button class="b p" data-a="sauver">Enregistrer le fichier</button>'}<button class="b" data-a="fermer">Fermer</button></div></div>`;
 
 /* ---------- Saisie ---------- */
 const compte=(c,d)=>{const L=eleves().filter(e=>e.classe===c);return[L.filter(e=>val(e.id,d)!=null).length,L.length]};
@@ -367,7 +372,7 @@ function vFiche(C){
     return `<div class="el"><label for="i${e.id}">${esc(e.nom)} ${esc(e.prenom)}</label><input id="i${e.id}" data-el="${e.id}" inputmode="decimal" autocomplete="off" enterkeyhint="next" class="${douteux(d.id,v)?'douteux':''}" value="${ecrire(d.id,v)}" ${fige()?'disabled':''}><button class="abs" data-a="abs" data-e="${e.id}" aria-pressed="${v==='abs'}" aria-label="Absent : ${esc(e.nom+' '+e.prenom)}" tabindex="-1" ${fige()?'disabled':''}>abs.</button><div class="msg">${douteux(d.id,v)?'Valeur inhabituelle, à vérifier':''}</div></div>`}).join('')}</section>`:''};
   return `<div class="ligne entre haut"><div class="ligne"><button class="b" data-a="retour">← ${V.venu==='ensemble'?'Vue d’ensemble':'Toutes les classes'}</button><h2>${esc(d.nom)}, ${esc(V.classe)}</h2></div>
   ${dispo().length>1?`<div class="seg">${dispo().map(x=>`<button data-a="fiche" data-d="${x.id}" data-c="${esc(V.classe)}" aria-pressed="${x.id===d.id}">${esc(x.court)}</button>`).join('')}</div>`:''}</div>
-  <p class="petit">Tapez par exemple ${exemple(d)}, puis Entrée pour passer à l’élève suivant. Tout est enregistré au fur et à mesure.</p>
+  <p class="petit">Tapez par exemple ${exemple(d)}, puis Entrée pour passer à l’élève suivant. ${fich.h?'Tout est enregistré au fur et à mesure.':demo?'':'N’oubliez pas d’enregistrer le fichier à la fin.'}</p>
   <div class="saisie">${grp('F')}${grp('G')}</div>
   <div class="ligne" style="margin-top:18px">${suiv?`<button class="b p" id="suite" data-a="fiche" data-c="${esc(suiv)}" data-d="${d.id}">Classe suivante : ${esc(suiv)}</button>`:'<button class="b p" id="suite" data-a="retour">Terminé</button>'}</div>`;
 }
@@ -591,11 +596,13 @@ Pouvez-vous saisir les résultats de vos élèves pour « ${S.meta.titre} »${j?
 Discipline${discsEnvoi(x).length>1?'s':''} : ${dd}
 
 1. ${l?`Ouvrez le dossier partagé : ${l}`:'Enregistrez sur votre ordinateur le fichier joint.'}
-2. Ouvrez l’application avec Chrome ou Edge : ${SITE}
+2. Ouvrez l’application avec Chrome ou Edge (Safari sur iPad) : ${SITE}
 3. Cliquez sur « Ouvrir un fichier » et choisissez « ${n} ».
 4. Choisissez votre classe et tapez les résultats.
 
 ${l?'Si le dossier n’est pas synchronisé sur votre ordinateur, téléchargez le fichier .json, puis remettez-le complété dans le dossier.':'Quand vous avez terminé, renvoyez-moi le fichier .json.'}
+
+Sur iPad, touchez « Enregistrer le fichier » à la fin, puis remettez-le dans le dossier ou envoyez-le-moi.
 
 Merci et meilleures salutations`};
 }
@@ -642,7 +649,7 @@ const A={
   async fichiersaisie(d){const x=envoi(d.e),l=discsEnvoi(x).map(y=>y.id);let nom=nomSaisie(x);
     if(PEUT){const h=await showSaveFilePicker({suggestedName:nom,types:TYPES});if(fich.h&&await fich.h.isSameEntry?.(h))throw new Error('C’est votre fichier de données : choisissez un autre nom');
       const j=await memeEvenement(h);if(j&&!j.limite)throw new Error('C’est un fichier de données complet : choisissez un autre nom');if(j&&fusionner(j).n)modifie();const w=await h.createWritable();await w.write(JSON.stringify(enJson(S,l)));await w.close();nom=h.name}
-    else telecharger(nom,JSON.stringify(enJson(S,l)),'application/json');
+    else if(PARTAGE)await partager(nom,JSON.stringify(enJson(S,l)));else telecharger(nom,JSON.stringify(enJson(S,l)),'application/json');
     majEnvoi(d.e,{fichier:nom,pour:l.join(),cree:Date.now()});rendre();dire('Fichier de saisie créé')},
   async recuperer(){const F=PEUT?await Promise.all((await showOpenFilePicker({types:TYPES,multiple:true})).map(h=>h.getFile())):await choisir(true);if(F.length)await recevoir(F)},
   bouge(d){const L=[...DISC],i=L.findIndex(x=>x.id===d.e),[x]=L.splice(i,1);L.splice(i+ +d.v,0,x);ecrireDonnees({disc:L});rendre()},
